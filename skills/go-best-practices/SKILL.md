@@ -28,8 +28,9 @@ go test -race ./...
 govulncheck ./...       # when dependencies or security-relevant code changed
 ```
 
-- Install [golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later, and
-  install govulncheck with `go install golang.org/x/vuln/cmd/govulncheck@latest`. If a tool
+- Install [golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later,
+  govulncheck with `go install golang.org/x/vuln/cmd/govulncheck@latest`, and gopls with
+  `go install golang.org/x/tools/gopls@latest`. If a tool
   is missing, say which one and skip it.
 - Fix a finding rather than silencing it. To suppress one line, name the linter and the
   reason: `//nolint:gosec // G404: jitter, not a secret`.
@@ -55,6 +56,15 @@ tests, because the line is a minimum for every importer.
 - Pin tools with `go get -tool <path>` and run them with `go tool <name>`.
 - Commit `go.sum` and run `go mod tidy` after import changes. Add a `toolchain` line only
   when the build needs a newer toolchain than the `go` line.
+- **Look an API up before you call it.** `go doc <pkg>.<Symbol>` prints the signature and
+  doc comment for the versions `go.mod` selects, for the standard library and for
+  dependencies, and `go doc -src` prints the body. Don't write a signature, a default, or
+  an error value from memory.
+- **Find every use before you change a declaration.** `gopls references <file>:<line>:<col>`
+  lists them, `gopls implementation` lists the types behind an interface, and
+  `gopls workspace_symbol <name>` finds a declaration. `gopls help` lists the rest. Use
+  the gopls MCP tools instead when they are connected. Text search misses embedded
+  methods and interface calls, so when gopls is missing, say that the search was by text.
 - Check the standard library before adding a dependency. Add no framework, ORM, assertion
   library, or dependency-injection container unless the module already uses one. Replace
   `golang.org/x/exp` packages the standard library now provides.

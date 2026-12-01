@@ -46,7 +46,9 @@ original's shape. Follow the `go-best-practices` skill for style, and use what t
 module's `go` line allows (iterators, `min`/`max`, `slices`, `maps`, `errors.AsType`).
 The original's observable behavior comes first. Where a row below differs from
 `go-best-practices`, the row wins, and where a row would change what the original does on
-its real inputs, match the original instead.
+its real inputs, match the original instead. Before you map a source call to a Go call,
+read the Go call with `go doc` (`2.go-doc`), because a function with the same name often
+differs on empty input, on what it trims, and on what counts as an error.
 
 ### From C and C++
 

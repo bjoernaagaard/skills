@@ -17,7 +17,8 @@ change. The output is a review, not a rewrite. Change code only when the user as
 
 - **What to read.** Review exactly what the user named: a file, a package, a module, or a
   diff. For a diff, read each changed function in full and anything the change can break,
-  such as callers of a changed signature.
+  such as callers of a changed signature. Find them with gopls, as `2.gopls-references`
+  says, and name a caller the change breaks in the finding.
 - **Library or application.** A module that other modules import, or a package outside
   `internal/` and `cmd/` with exported API, is a library and is held to the API rules
   strictly. An application gets the simplicity rules instead: concrete types, no
@@ -102,7 +103,8 @@ Rules for each finding:
 - Cite the rule by its id in `rules.md`, such as `6.error-is`, and the linter or analyzer
   when a tool reported it. When no row fits, such as for an unchecked type assertion, cite
   the linter or the Go rule directly, such as `forcetypeassert`.
-- Show the fix as Go code, limited to the lines that change.
+- Show the fix as Go code, limited to the lines that change. Look up each API the fix
+  calls with `go doc` (`2.go-doc`), so that the fix compiles on the module's `go` line.
 - Group repeats into one finding that lists every location.
 - Respect intent. A deliberate, documented choice that is not a bug goes under Consider
   with the trade-off, never under Must fix.

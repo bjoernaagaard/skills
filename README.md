@@ -45,6 +45,7 @@ The skills run these tools, and they skip a tool that is missing.
 | Go 1.27 | [go.dev/dl](https://go.dev/dl/) |
 | golangci-lint 2.15 or later | [golangci-lint.run](https://golangci-lint.run/docs/welcome/install/) |
 | govulncheck | `go install golang.org/x/vuln/cmd/govulncheck@latest` |
+| gopls | `go install golang.org/x/tools/gopls@latest` |
 | jscpd 5.4 or later, optional for `go-port` | [github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd) |
 
 ## Use the lint configuration

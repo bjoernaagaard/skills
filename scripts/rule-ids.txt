@@ -12,6 +12,8 @@
 2.read-version
 2.new-module
 2.library-minimum
+2.go-doc
+2.gopls-references
 2.min-max
 2.clear
 2.slices

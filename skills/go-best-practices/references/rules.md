@@ -38,6 +38,8 @@ run automatically even where no separate prose bullet in `SKILL.md` names them.
 | 2.read-version | Read the go line before using a feature (the tools report some too new uses, never whether the line was read) | compiler vet:stdversion reader | ours |
 | 2.new-module | Declare the current release in a new module | reader | ours |
 | 2.library-minimum | Declare the oldest tested release in a library | reader | ours |
+| 2.go-doc | Look an API up with `go doc` before calling it | reader | ours |
+| 2.gopls-references | Find every use with gopls before changing a declaration | reader | ours |
 | 2.min-max | Use min and max for simple comparisons | lint:modernize fix:minmax | R |
 | 2.clear | Use clear for clearing maps or slices | reader | R |
 | 2.slices | Use slices helpers over hand loops and `sort.Slice` | lint:modernize fix:slicessort fix:slicescontains fix:slicesbackward | R |
