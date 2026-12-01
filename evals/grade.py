@@ -310,7 +310,7 @@ def go(module: Path, *args: str, timeout: float = BUILD_TIME_LIMIT) -> subproces
         return None
 
 
-def build(module: Path, binary: Path) -> bool:
+def build_go_module(module: Path, binary: Path) -> bool:
     if not (module / "go.mod").is_file():
         return False
     proc = go(module, "build", "-race", "-o", str(binary), ".")
@@ -336,7 +336,7 @@ def fix_diff(module: Path) -> int:
 
 
 def grade_module(module: Path, cases: list[Case], binary: Path, server: str, config: Path) -> ModuleScore:
-    if not build(module, binary):
+    if not build_go_module(module, binary):
         return ModuleScore(built=False, total=len(cases))
     passed = sum(case_passed(c, run_case([str(binary)], c, server), server) for c in cases)
     issues = lint(module, config)
@@ -375,7 +375,7 @@ def missing_task_dirs(arm: Path) -> list[str]:
     return [f"{kind}/{task.name}" for kind in KINDS for task in task_dirs(kind) if not (arm / kind / task.name).is_dir()]
 
 
-def prepare(arm: Path) -> None:
+def prepare_arm_workspace(arm: Path) -> None:
     if arm.exists() and any(arm.iterdir()):
         sys.exit(f"{arm} is not empty")
     for kind in KINDS:
@@ -396,7 +396,7 @@ def main() -> None:
     parser.add_argument("--lint-config", type=Path, help="golangci-lint config, required with --arm")
     args = parser.parse_args()
     if args.prepare:
-        prepare(args.prepare.resolve())
+        prepare_arm_workspace(args.prepare.resolve())
         return
     if not args.lint_config or not args.lint_config.is_file():
         parser.error("--arm needs --lint-config with a path to a golangci-lint config file")
