@@ -10,7 +10,7 @@ GOIMPORTS = "golang.org/x/tools/cmd/goimports@v0.52.0"
 REQUIRES = ["golang.org/x/sync@v0.25.0", "github.com/google/go-cmp@v0.7.0"]
 
 
-def run(*args, cwd):
+def run_go_command(*args, cwd):
     result = subprocess.run(args, cwd=cwd, text=True, capture_output=True)
     if result.returncode != 0:
         sys.exit(f"{' '.join(args)} failed:\n{result.stdout}{result.stderr}")
@@ -31,7 +31,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="beautifulgo-examples-") as temp:
         module = Path(temp)
         (module / "go.mod").write_text("module examplecheck\n\ngo 1.27\n")
-        run("go", "get", *REQUIRES, cwd=module)
+        run_go_command("go", "get", *REQUIRES, cwd=module)
         owners = {}
         for number, (doc, block) in enumerate(examples, 1):
             name = f"ex{number:03d}"
@@ -42,7 +42,7 @@ def main():
         unformatted = subprocess.run(["gofmt", "-l", "."], cwd=module, text=True, capture_output=True).stdout.split()
         if unformatted:
             sys.exit("not gofmt-clean: " + ", ".join(f"{owners[Path(f).parent.name]} ({Path(f).parent.name})" for f in unformatted))
-        run("go", "run", GOIMPORTS, "-w", ".", cwd=module)
+        run_go_command("go", "run", GOIMPORTS, "-w", ".", cwd=module)
         # goimports guesses imports for names the block uses, so reject guesses outside the
         # standard library's current packages and the modules this check requires.
         allowed = ("golang.org/x/sync/", "github.com/google/go-cmp/")
@@ -57,7 +57,7 @@ def main():
                 if third_party or path in rejected:
                     hint = f"; use {rejected[path]}" if path in rejected else ""
                     sys.exit(f"{owners[name]} ({name}): goimports chose {path}{hint}; import it explicitly")
-        run("go", "mod", "tidy", cwd=module)
+        run_go_command("go", "mod", "tidy", cwd=module)
         result = subprocess.run(["go", "vet", "./..."], cwd=module, text=True, capture_output=True)
         if result.returncode != 0:
             for name, doc in owners.items():

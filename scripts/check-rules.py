@@ -96,7 +96,7 @@ def rule_errors(rows, sections, known, referenced):
     return errors, claimed
 
 
-def run(*command, cwd=None):
+def run_linter_tool(*command, cwd=None):
     return subprocess.run(command, cwd=cwd, capture_output=True, text=True, check=True).stdout
 
 
@@ -173,14 +173,14 @@ def main(argv):
     sections = set(re.findall(r"(?m)^## (\d+)\.", skill))
     by_colon = lambda entry: entry.split(":")[0].strip()
     by_space = lambda entry: entry.split()[0]
-    linters = block_names(run("golangci-lint", "linters", "--config", str(config)),
+    linters = block_names(run_linter_tool("golangci-lint", "linters", "--config", str(config)),
                           "Enabled by your configuration linters:", by_colon)
-    formatters = block_names(run("golangci-lint", "formatters", "--config", str(config)),
+    formatters = block_names(run_linter_tool("golangci-lint", "formatters", "--config", str(config)),
                              "Enabled by your configuration formatters:", by_colon)
     known = {
         "lint": linters | formatters,
-        "vet": block_names(run("go", "tool", "vet", "help"), "Registered analyzers:", by_space),
-        "fix": block_names(run("go", "tool", "fix", "help"), "Registered analyzers:", by_space),
+        "vet": block_names(run_linter_tool("go", "tool", "vet", "help"), "Registered analyzers:", by_space),
+        "fix": block_names(run_linter_tool("go", "tool", "fix", "help"), "Registered analyzers:", by_space),
     }
     referenced = []
     for name in ("go-review", "go-port"):
