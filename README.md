@@ -32,7 +32,7 @@ Install the skills with the [`skills`](https://github.com/vercel-labs/skills) in
 and add `-g` to install them for your user account instead of the current project.
 
 ```bash
-npx skills add https://git.cafe/dynd/BeautifulGo
+npx skills add https://git.cafe/dynd/BeautifulGo.git
 ```
 
 To install by hand, copy or link the three folders under `skills/` into the folder where
