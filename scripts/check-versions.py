@@ -29,8 +29,8 @@ PINS = [
     ("README.md", r"golangci-lint (\d+\.\d+) or later \|", "lint_minor"),
     ("README.md", r"need Go (\d+\.\d+)", "go_minor"),
     ("skills/go-best-practices/SKILL.md", r"golangci-lint\]\([^)]*\) (\d+\.\d+) or later", "lint_minor"),
-    (".github/workflows/check.yml", r'go-version: "(\d+\.\d+)"', "go_minor"),
-    (".github/workflows/check.yml", r"version: v(\d+\.\d+\.\d+)", "lint"),
+    ("mise.toml", r'(?m)^go = "(\d+\.\d+\.\d+)"$', "go"),
+    ("mise.toml", r'(?m)^golangci-lint = "(\d+\.\d+\.\d+)"$', "lint"),
     ("scripts/check-examples.py", r"go (\d+\.\d+)\\n", "go_minor"),
     ("scripts/lint-fixture/go.mod", r"(?m)^go (\d+\.\d+)$", "go_minor"),
 ]
@@ -50,6 +50,7 @@ def derived(record):
     go = record["go"]["release"]
     lint = record["golangci-lint"]["release"]
     return {
+        "go": go,
         "go_minor": go.rsplit(".", 1)[0],
         "lint": lint,
         "lint_minor": lint.rsplit(".", 1)[0],

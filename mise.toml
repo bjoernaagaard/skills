@@ -1,0 +1,18 @@
+[tools]
+go = "1.27.4"
+golangci-lint = "2.15.0"
+
+[tasks.ci]
+run = '''
+python3 scripts/check-versions.py
+python3 scripts/check-skill.py
+python3 scripts/check-examples.py
+sh scripts/check-lints.sh
+python3 scripts/check-rules.py
+python3 evals/grade.py --prepare "$(mktemp -d)"
+'''
+
+[tasks."ci:upstream"]
+run = '''
+python3 scripts/check-versions.py --upstream
+'''
