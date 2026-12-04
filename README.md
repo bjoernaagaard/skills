@@ -32,7 +32,7 @@ Install the skills with the [`skills`](https://github.com/vercel-labs/skills) in
 and add `-g` to install them for your user account instead of the current project.
 
 ```bash
-npx skills add bjoernaagaard/BeautifulGo
+npx skills add https://git.cafe/dynd/BeautifulGo
 ```
 
 To install by hand, copy or link the three folders under `skills/` into the folder where
@@ -71,8 +71,8 @@ python3 scripts/check-versions.py   # every version agrees with versions.toml
 python3 scripts/check-rules.py      # the rule table is well formed, its ids match scripts/rule-ids.txt, and its tool names exist
 ```
 
-A weekly scheduled run, `.github/workflows/upstream.yml`, compares `versions.toml` with
-the newest Go release, golangci-lint release and upstream guides, and fails naming what
+Dispatch `upstream.yml` with `cafe ci dispatch upstream.yml` to compare `versions.toml` with
+the newest Go release, golangci-lint release and upstream guides. The check names what
 moved. Run `python3 scripts/check-versions.py --upstream` to see the same report.
 
 ## Sources

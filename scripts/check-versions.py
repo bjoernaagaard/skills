@@ -15,7 +15,6 @@ written, prints one line per moved item, and exits 1.
 import argparse
 import json
 import re
-import subprocess
 import sys
 import tomllib
 import urllib.request
@@ -142,12 +141,10 @@ def fetch_go_versions(url):
 
 
 def gh_commit(repo, path):
-    out = subprocess.run(
-        ["gh", "api", f"repos/{repo}/commits?path={path}&per_page=1", "--jq",
-         ".[0] | [.sha, .commit.committer.date] | @tsv"],
-        capture_output=True, text=True, check=True).stdout
-    sha, date = out.split()
-    return sha, date
+    url = f"https://api.github.com/repos/{repo}/commits?path={path}&per_page=1"
+    with urllib.request.urlopen(url, timeout=30) as response:
+        commit = json.load(response)[0]
+    return commit["sha"], commit["commit"]["committer"]["date"]
 
 
 def check_offline(record):
@@ -172,9 +169,8 @@ def check_upstream(record):
     go_latest = fetch_go_versions("https://go.dev/dl/?mode=json")[0].removeprefix("go")
     everything = fetch_go_versions("https://go.dev/dl/?mode=json&include=all")
     candidates = newer_candidates(everything, derived(record)["go_minor"])
-    lint_latest = subprocess.run(
-        ["gh", "api", "repos/golangci/golangci-lint/releases/latest", "--jq", ".tag_name"],
-        capture_output=True, text=True, check=True).stdout.strip()
+    with urllib.request.urlopen("https://api.github.com/repos/golangci/golangci-lint/releases/latest", timeout=30) as response:
+        lint_latest = json.load(response)["tag_name"]
     commits = {(s["repo"], s["path"]): gh_commit(s["repo"], s["path"]) for s in record["source"]}
     return moved_items(record, go_latest, candidates, lint_latest, commits)
 
