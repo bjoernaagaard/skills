@@ -1,12 +1,6 @@
 ---
 name: go-port
-description: >-
-  Port code from C, C++, Python, Java, JavaScript, TypeScript, Rust, or older Go into
-  idiomatic modern Go that keeps the original behavior: error values instead of
-  exceptions and error codes, typed constants instead of magic strings, small interfaces
-  instead of class hierarchies, and ported tests that prove the match. Use for port,
-  translate, convert, migrate, rewrite, or modernize requests ("rewrite this in Go",
-  "what would this look like in Go"), even if the user doesn't say "port".
+description: Port or translate code from C/C++/Python/Java/TS/Rust into idiomatic modern Go preserving behavior, error values, small interfaces, and matching tests.
 ---
 
 # Go port

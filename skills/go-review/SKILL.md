@@ -1,11 +1,6 @@
 ---
 name: go-review
-description: >-
-  Review existing Go code for correctness, API design, errors, concurrency, security, and
-  maintainability, and write a prioritized report where every finding cites the rule it
-  breaks and shows the fix. Use for a review, audit, critique, grade, or check of a .go
-  file, package, module, diff, or pull request, or when the user asks what is wrong with
-  their Go or how to make it more idiomatic, even if they don't say "review".
+description: Review or audit Go code, diffs, or PRs for correctness, concurrency, errors, API design, and security, citing broken rules with fixes.
 ---
 
 # Go review

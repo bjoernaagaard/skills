@@ -1,11 +1,6 @@
 ---
 name: go-best-practices
-description: >-
-  Write idiomatic, correct, maintainable Go. Use whenever you write, review, refactor,
-  debug, or explain Go code: packages, functions, types, interfaces, errors, goroutines,
-  channels, context, generics, iterators, go.mod, or tests. Trigger on Go, golang, .go
-  files, gofmt, go vet, go fix, golangci-lint, context, goroutines, or channels, even
-  without the words "best practices".
+description: Write idiomatic, maintainable Go (.go files, packages, errors, goroutines, context, generics, tests, golangci-lint). Use whenever writing, debugging, or refactoring Go.
 ---
 
 # Go best practices
