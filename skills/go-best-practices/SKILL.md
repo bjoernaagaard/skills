@@ -23,11 +23,11 @@ go test -race ./...
 govulncheck ./...       # when dependencies or security-relevant code changed
 ```
 
-- Install [golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later,
+- Respect project tool pins and installation policy. Only when permitted, install [golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later,
   govulncheck with `go install golang.org/x/vuln/cmd/govulncheck@latest`, and gopls with
   `go install golang.org/x/tools/gopls@latest`. If a tool
   is missing, say which one and skip it.
-- Fix a finding rather than silencing it. To suppress one line, name the linter and the
+- Fix a finding rather than silencing it. With prior approval to suppress one line, name the linter and the
   reason: `//nolint:gosec // G404: jitter, not a secret`.
 - Let `go fix ./...` do modernization instead of editing by hand.
 - A race report is a bug, never noise.
@@ -223,8 +223,8 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
 - Spans are `time.Duration` and instants are `time.Time`. If a wire format forces a bare
   number, put the unit in the name.
 - **JSON:** give every request and response body a struct type, not `map[string]any`.
-  Use `omitzero` for structs, `time.Time`, bools, numbers, pointers, and values whose zero
-  value is meaningful, and keep `omitempty` for empty strings, slices, and maps. New code
+  Use `omitzero` only when zero means absent. Keep meaningful zeros on the wire.
+  Use a pointer when absence differs from explicit zero. Omit empty collections only by contract. New code
   that needs strict decoding uses `encoding/json/v2` (note v2 defaults: nil slices marshal
   as `[]`, nil maps as `{}`, `time.Duration` errors without `FormatDurationAsNano(true)`,
   field matching is case-sensitive, and map order is non-deterministic unless
@@ -251,6 +251,8 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
 - Tests and benchmarks that don't inspect logs use `slog.New(slog.DiscardHandler)`.
 
 ## 10. Tests
+
+Follow project test policy first. Use the existing suite and permitted test forms.
 
 - Prefer `package foo_test`, so tests use the public API.
 - Table-driven tests with named cases and `t.Run`.

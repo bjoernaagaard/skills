@@ -25,7 +25,8 @@ change. The output is a review, not a rewrite. Change code only when the user as
 
 ## 2. Run the tools first
 
-From the module root, run the commands in section 1 of `go-best-practices`, and fold the
+For trusted modules, use only authorized read-only diagnostics from section 1 of
+`go-best-practices`. Skip installs, go fix rewrites, config changes and suppressions. Fold the
 results into the report. When the module has no golangci-lint config, pass `--config` with
 this skill's `assets/golangci.yml`.
 

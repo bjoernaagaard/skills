@@ -180,7 +180,7 @@ run automatically even where no separate prose bullet in `SKILL.md` names them.
 | 8.time-types | Use `time.Duration` for spans and `time.Time` for instants | reader | U |
 | 8.wire-unit | Put the unit in a bare number's name | reader | U |
 | 8.json-struct | Use structs for JSON request and response bodies | reader | ours |
-| 8.omitzero | omitzero for structs, `time.Time,` and meaningful zeros | lint:modernize fix:omitzero | ours |
+| 8.omitzero | omitzero only when zero means absent | lint:modernize fix:omitzero | ours |
 | 8.omitempty | Keep omitempty for empty strings, slices and maps | reader | ours |
 | 8.json-strict | Use `encoding/json/v2` for new strict decoding | reader | ours |
 | 8.json-error-text | Do not assert exact `encoding/json` error text | reader | ours (Uber asserts error text; the json v2 engine changes the wording) |
