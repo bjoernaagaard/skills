@@ -3,6 +3,7 @@ go = "1.27.4"
 golangci-lint = "2.15.0"
 
 [tasks.ci]
+description = "Run all skill, version, example, lint, rule, and eval grading checks"
 run = '''
 python3 scripts/check-versions.py
 python3 scripts/check-skill.py
@@ -13,6 +14,7 @@ python3 evals/grade.py --prepare "$(mktemp -d)"
 '''
 
 [tasks."ci:upstream"]
+description = "Check whether upstream Go, golangci-lint, or referenced style guides moved"
 run = '''
 python3 scripts/check-versions.py --upstream
 '''

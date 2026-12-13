@@ -23,10 +23,10 @@ go test -race ./...
 govulncheck ./...       # when dependencies or security-relevant code changed
 ```
 
-- Respect project tool pins and installation policy. Only when permitted, install [golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later,
-  govulncheck with `go install golang.org/x/vuln/cmd/govulncheck@latest`, and gopls with
-  `go install golang.org/x/tools/gopls@latest`. If a tool
-  is missing, say which one and skip it.
+- Pin CLI tools ([golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later,
+  `govulncheck`, `gopls`) in `mise.toml` `[tools]` (or `go get -tool`), never unpinned `@latest`
+  installs. For Git hooks and checks, prefer `hk` (`hk install --mise`) with `[tasks.lint]` and
+  `[tasks.fix]` delegating to `hk`. If a tool is missing, say which one and skip it.
 - Fix a finding rather than silencing it. With prior approval to suppress one line, name the linter and the
   reason: `//nolint:gosec // G404: jitter, not a secret`.
 - Let `go fix ./...` do modernization instead of editing by hand.
