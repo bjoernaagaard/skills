@@ -1,6 +1,6 @@
 ---
 name: go-best-practices
-description: Write idiomatic, maintainable Go (.go files, packages, errors, goroutines, context, generics, tests, golangci-lint). Use whenever writing, debugging, or refactoring Go.
+description: Write idiomatic, maintainable Go (.go files, packages, errors, goroutines, context, generics, tests, golangci-lint). Use whenever writing, debugging, or refactoring Go. Not for Go code/PR reviews (go-review) or porting from another language (go-port).
 ---
 
 # Go best practices
@@ -27,8 +27,7 @@ govulncheck ./...       # when dependencies or security-relevant code changed
   `govulncheck`, `gopls`) in `mise.toml` `[tools]` (or `go get -tool`), never unpinned `@latest`
   installs. For Git hooks and checks, prefer `hk` (`hk install --mise`) with `[tasks.lint]` and
   `[tasks.fix]` delegating to `hk`. If a tool is missing, say which one and skip it.
-- Fix a finding rather than silencing it. With prior approval to suppress one line, name the linter and the
-  reason: `//nolint:gosec // G404: jitter, not a secret`.
+- Fix a finding rather than silencing it. Except for the read-only `Close()` `errcheck` cases in §6 and §8, get prior approval before suppressing a line, and name the linter and reason: `//nolint:gosec // G404: jitter, not a secret`.
 - Let `go fix ./...` do modernization instead of editing by hand.
 - A race report is a bug, never noise.
 
@@ -265,7 +264,7 @@ Follow project test policy first. Use the existing suite and permitted test form
 - Test handlers with `httptest` (`httptest.NewTestServer` for in-memory fake-network tests),
   not a mocked `http.Client`. Prefer a real temp directory or in-process server over an
   interface added for mocking.
-- Benchmarks use `for b.Loop()`. Fuzz parsers of untrusted input.
+- Benchmarks use `for b.Loop()`. Where project test policy permits fuzzing, fuzz parsers of untrusted input.
 
 ## 11. Documentation and layout
 
@@ -283,10 +282,10 @@ Follow project test policy first. Use the existing suite and permitted test form
 
 ## Look up the rest
 
-- Language idioms, embedding, goroutines → `references/effective-go.md`
-- The Go team's review checklist → `references/code-review-comments.md`
-- Choosing clarity over abstraction, naming, test messages → `references/google-go-style.md`
-- Defensive API design, time, goroutine lifetime, performance → `references/uber-go-style.md`
-- Pipelines, worker pools, cancellation, shutdown → `references/concurrency-patterns.md`
-- What each release from Go 1.21 to 1.27 added, and what `go fix` rewrites → `references/modern-go.md`
-- Each rule's id, the tool that checks it, and its source → `references/rules.md`
+- If you need language idioms, embedding, or goroutine fundamentals → `references/effective-go.md`
+- If checking the Go team's review checklist → `references/code-review-comments.md`
+- If weighing clarity vs abstraction, naming, or test failure messages → `references/google-go-style.md`
+- If designing defensive APIs, time handling, goroutine lifetimes, or performance → `references/uber-go-style.md`
+- If building pipelines, worker pools, cancellation, or shutdown flows → `references/concurrency-patterns.md`
+- If checking what Go 1.21–1.27 added and what `go fix` rewrites → `references/modern-go.md`
+- If looking up a rule's id, checking tool, and source → `references/rules.md`

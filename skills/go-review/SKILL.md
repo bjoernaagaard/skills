@@ -1,6 +1,6 @@
 ---
 name: go-review
-description: Review or audit Go code, diffs, or PRs for correctness, concurrency, errors, API design, and security, citing broken rules with fixes.
+description: Review or audit Go code, diffs, or PRs for correctness, concurrency, errors, API design, and security, citing broken rules with fixes. Not for non-Go diffs (review), implementing fixes (go-best-practices), or porting other languages (go-port).
 ---
 
 # Go review
@@ -25,10 +25,7 @@ change. The output is a review, not a rewrite. Change code only when the user as
 
 ## 2. Run the tools first
 
-For trusted modules, use only authorized read-only diagnostics from section 1 of
-`go-best-practices`. Skip installs, go fix rewrites, config changes and suppressions. Fold the
-results into the report. When the module has no golangci-lint config, pass `--config` with
-this skill's `assets/golangci.yml`.
+For trusted modules, run static diagnostics from section 1 of `go-best-practices` (`gofmt -l`, `go vet ./...`, `golangci-lint run`, `go fix -diff ./...`, and `govulncheck ./...` when relevant); run `go test -race ./...` only when code execution is trusted and authorized. Review untrusted modules by reading only. Skip installs, `go fix` rewrites, config changes and suppressions. Fold the results into the report. When the module has no golangci-lint config, pass `--config` with this skill's `assets/golangci.yml`.
 
 Don't paste raw tool output. Group repeated warnings into one finding and skip findings
 that don't matter for this code. If a tool can't run (no network, no config, a build
@@ -104,9 +101,9 @@ Rules for each finding:
 - Group repeats into one finding that lists every location.
 - Respect intent. A deliberate, documented choice that is not a bug goes under Consider
   with the trade-off, never under Must fix.
-- Keep it proportionate. Five to ten findings is enough for a short file. Don't hide a
-  real bug among style notes.
-- The "What is already good" section is required, with two to four specific points.
+- Keep it proportionate. Report every bug, and keep Consider to the points worth the
+  author's time, so a real bug isn't hidden among style notes.
+- The "What is already good" section is required, with specific points to preserve.
 
 ## 5. Offer the lint configuration
 

@@ -30,7 +30,7 @@ run automatically even where no separate prose bullet in `SKILL.md` names them.
 | 1.lint | Run golangci-lint with the repository config | reader | U |
 | 1.race-run | Run the race detector before handoff | reader | ours |
 | 1.vulncheck | Run govulncheck after dependency or security changes | reader | ours |
-| 1.tool-install | Install the tools, or report a missing one | reader | ours |
+| 1.tool-install | Report a missing tool and skip it | reader | ours |
 | 1.fix-findings | Fix findings rather than suppress them | reader | ours |
 | 1.suppress | Explain a line suppression and name the linter | lint:nolintlint | ours |
 | 1.go-fix-modernize | Apply available modernizations with go fix | lint:modernize fix:rangeint reader | ours |

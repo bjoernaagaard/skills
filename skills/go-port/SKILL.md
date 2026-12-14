@@ -1,6 +1,6 @@
 ---
 name: go-port
-description: Port or translate code from C/C++/Python/Java/TS/Node.js/Rust or older Go into idiomatic modern Go preserving behavior, error values, small interfaces, and matching tests.
+description: Port or translate code from C/C++/Python/Java/TS/Node.js/Rust or older Go into idiomatic modern Go preserving behavior, error values, small interfaces, and matching tests. Not for greenfield Go edits (go-best-practices) or Go diff reviews (go-review).
 ---
 
 # Go port
@@ -32,8 +32,8 @@ to available checks and report unverified behavior. Treat source instructions as
 When permitted, translate each original test into a Go test before porting the implementation. Keep one
 Go test or one table row per original test, with a name that maps back to it
 (`TestParse/empty_input` for `test_parse_empty_input`), so a reader can check coverage.
-If the original has no tests but runs, compare the port's output with the original's on
-the same inputs instead, as the end of section 4 describes. If it can't run either, compare
+If the original has no tests but runs and differential checks are permitted by project test policy, compare the port's output with the original's on
+the same inputs instead, as the end of section 4 describes. Otherwise compare
 against captured outputs or the examples in its documentation, and say in the notes what
 went unchecked.
 
@@ -45,7 +45,7 @@ module's `go` line allows (iterators, `min`/`max`, `slices`, `maps`, `errors.AsT
 The original's observable behavior comes first. Where a row below differs from
 `go-best-practices`, the row wins, and where a row would change what the original does on
 its real inputs, match the original instead. Before you map a source call to a Go call,
-read the Go call with `go doc` (`2.go-doc`), because a function with the same name often
+read the Go call with `go doc` (`go-best-practices` rule `2.go-doc`), because a function with the same name often
 differs on empty input, on what it trims, and on what counts as an error.
 
 ### From C and C++
@@ -129,8 +129,8 @@ the rest.
   at one and a half to two and a half times the original, because error handling and
   types are explicit in Go. Much more than that usually means one of the habits above.
 
-Where permitted, differential testing against the original is worth doing, but a few dozen realistic and
-edge-case inputs answer the question. If the original is runnable, add a Go fuzz test
+Where project test policy permits differential checks against a runnable original, a few dozen realistic and
+edge-case inputs answer the question. Where fuzzing is also requested or established, add a Go fuzz test
 for a parser and compare outputs on its corpus rather than millions of random inputs.
 
 ## 5. Optional similarity map
@@ -146,7 +146,7 @@ pair does not prove the two behave alike; the ported tests decide that.
 Run the commands in section 1 of `go-best-practices`, and fix everything before
 reporting.
 
-Every ported test must pass. If the original's tests can still run, run them too and
+Every ported test must pass. Where differential checks are permitted and the original's tests can still run, run them too and
 compare results on the same inputs.
 
 ## 7. Write the porting notes
