@@ -37,8 +37,11 @@ The first group is where real bugs live.
 
 **Correctness**
 
-- Reachable panics: an unchecked type assertion `v.(T)`, a write to a nil map, an index
-  or slice without a length check, a nil pointer from a function that returns `nil, nil`.
+- Reachable panics: an unchecked type assertion `v.(T)`, a write to a nil map (including
+  `maps.Copy` into the nil that `maps.Clone(nil)` returns), an index or slice without a
+  length check, a nil pointer from a function that returns `nil, nil`.
+- Aliasing: a returned or stored sub-slice that a later `append` writes through into the
+  caller's elements (`8.subslice-append`).
 - A data race: shared state written without a lock, a loop that appends to a slice from
   several goroutines, a map read and written concurrently.
 - Goroutine leaks: a send on a channel nobody reads after the caller returned, or work
@@ -57,8 +60,11 @@ The first group is where real bugs live.
   acquisitions.
 - Copied locks and atomics (a value receiver on a type with a `sync.Mutex`), and a typed
   nil pointer returned as `error`.
-- Unbounded input: `io.ReadAll` on a request body without `http.MaxBytesReader`, file
-  paths from users opened without `os.Root`, `math/rand` used for a token.
+- Unbounded input: a request body read without `http.MaxBytesReader`, file paths from
+  users opened without `os.Root`, `math/rand` used for a token.
+- HTTP handlers: a header set after `WriteHeader` or the first `Write`, which is silently
+  dropped, and a server missing the timeouts in `8.server-timeouts`. Read
+  `go-best-practices/references/http-services.md` before reviewing a server.
 
 **Everything else**
 

@@ -35,6 +35,8 @@ run automatically even where no separate prose bullet in `SKILL.md` names them.
 | 1.suppress | Explain a line suppression and name the linter | lint:nolintlint | ours |
 | 1.go-fix-modernize | Apply available modernizations with go fix | lint:modernize fix:rangeint reader | ours |
 | 1.race-bug | Treat race reports as bugs | reader | ours |
+| 1.explain-diff | Be able to explain every changed line before handoff | reader | ours (the Go team asks the same of contributors who use LLMs, https://go.dev/blog/llm-era) |
+| 1.minimal-repro | Reduce a suspected Go or dependency bug to a minimal reproducing program instead of patching it | reader | ours |
 | 2.read-version | Read the go line before using a feature (the tools report some too new uses, never whether the line was read) | compiler vet:stdversion reader | ours |
 | 2.new-module | Declare the current release in a new module | reader | ours |
 | 2.library-minimum | Declare the oldest tested release in a library | reader | ours |
@@ -73,11 +75,13 @@ run automatically even where no separate prose bullet in `SKILL.md` names them.
 | 2.generic-methods | Use generic methods instead of helper free functions | reader | R |
 | 2.json-v2 | Use `encoding/json/v2` where its new API is appropriate | reader | R |
 | 2.uuid | Use the standard uuid package | reader | R |
+| 2.cut-last | Use `strings.CutLast` instead of `LastIndex` and slicing | reader | R |
 | 2.leak-profile | Use the goroutineleak profile when diagnosing leaks | reader | R |
 | 2.pin-tools | Pin tools with go get `-tool` | reader | ours |
 | 2.sum | Commit `go.sum` | reader | ours |
 | 2.tidy | Run go mod tidy after import changes | reader | ours |
 | 2.toolchain | Add a toolchain line only when needed | reader | ours |
+| 2.workspace | Use `go work use` for local multi-module work, never a local `replace`, and commit `go.work` only by repository convention | reader | ours |
 | 2.stdlib-first | Check the standard library before adding a dependency | reader | ours |
 | 2.dependencies | No new framework, ORM, assertion library, or container | reader | ours |
 | 2.no-framework | Add no framework unless already used | reader | ours |
@@ -176,12 +180,14 @@ run automatically even where no separate prose bullet in `SKILL.md` names them.
 | 7.no-init-go | Do not start goroutines in init | reader | U |
 | 7.pprof | Inspect the goroutineleak profile when goroutine counts grow | reader | ours |
 | 8.clone-boundary | Clone shared slices and maps at API boundaries | reader | G U |
+| 8.subslice-append | Clip a returned sub-slice that callers may append to | reader | ours (E related: slices share their backing array) |
 | 8.sort-map | Sort map keys before output or hashing | reader | ours |
 | 8.time-types | Use `time.Duration` for spans and `time.Time` for instants | reader | U |
 | 8.wire-unit | Put the unit in a bare number's name | reader | U |
 | 8.json-struct | Use structs for JSON request and response bodies | reader | ours |
 | 8.omitzero | omitzero only when zero means absent | lint:modernize fix:omitzero | ours |
 | 8.omitempty | Keep omitempty for empty strings, slices and maps | reader | ours |
+| 8.json-nil-slice | Return an empty slice where v1 `encoding/json` would write `null` for a contract `[]` | reader | ours |
 | 8.json-strict | Use `encoding/json/v2` for new strict decoding | reader | ours |
 | 8.json-error-text | Do not assert exact `encoding/json` error text | reader | ours (Uber asserts error text; the json v2 engine changes the wording) |
 | 8.root | Use `os.OpenRoot` for untrusted file names | lint:gosec reader | ours |
@@ -189,7 +195,11 @@ run automatically even where no separate prose bullet in `SKILL.md` names them.
 | 8.rand-nonsecret | Use `math/rand/v2` for nonsecret randomness | reader | ours |
 | 8.rand-token | Use `crypto/rand.Text` for generated tokens | reader | ours (Google uses the reader plus an encoding; rand.Text drops that step) |
 | 8.readheader-timeout | Set ReadHeaderTimeout on HTTP servers | lint:gosec | ours |
+| 8.server-timeouts | Set IdleTimeout, and ReadTimeout and WriteTimeout unless a handler streams | reader | ours |
+| 8.max-bytes | Cap request bodies with `http.MaxBytesReader` | reader | ours |
+| 8.header-order | Set response headers before WriteHeader or the first Write | reader | R |
 | 8.shutdown | Shut servers down with Shutdown and a context | reader | ours |
+| 8.signal-shutdown | Stop on `signal.NotifyContext` and shut down under a fresh timeout | reader | ours |
 | 8.routes | Route with ServeMux method patterns and PathValue | reader | ours |
 | 8.csrf | CrossOriginProtection on state changing browser endpoints | reader | ours |
 | 8.client-timeout | Set a timeout on HTTP clients | reader | ours |

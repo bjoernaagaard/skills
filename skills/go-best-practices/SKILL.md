@@ -5,10 +5,9 @@ description: Write idiomatic, maintainable Go (.go files, packages, errors, goro
 
 # Go best practices
 
-Follow Effective Go, Go Code Review Comments, the Google and Uber style guides, and the Go
-module layout guide where they still apply. Go 1.21–1.27 release notes and the toolchain
-(`go fix`, `go vet`) take precedence for modern idioms, and this file records the stricter
-defaults (`ours` in `references/rules.md`) where guides disagree or stay silent.
+Follow Effective Go, Go Code Review Comments, and the Google and Uber style guides. The
+Go 1.21–1.27 release notes and the toolchain win on modern idioms, and this file records
+stricter house defaults (`ours` in `references/rules.md`).
 
 ## 1. Before you hand back code
 
@@ -27,9 +26,11 @@ govulncheck ./...       # when dependencies or security-relevant code changed
   `govulncheck`, `gopls`) in `mise.toml` `[tools]` (or `go get -tool`), never unpinned `@latest`
   installs. For Git hooks and checks, prefer `hk` (`hk install --mise`) with `[tasks.lint]` and
   `[tasks.fix]` delegating to `hk`. If a tool is missing, say which one and skip it.
-- Fix a finding rather than silencing it. Except for the read-only `Close()` `errcheck` cases in §6 and §8, get prior approval before suppressing a line, and name the linter and reason: `//nolint:gosec // G404: jitter, not a secret`.
+- Fix a finding rather than silencing it. Except for the read-only `Close()` `errcheck` cases in §6, get prior approval before suppressing a line, and name the linter and reason: `//nolint:gosec // G404: jitter, not a secret`.
 - Let `go fix ./...` do modernization instead of editing by hand.
 - A race report is a bug, never noise.
+- **Explain every changed line** of your diff. When a failure seems to come from Go or a
+  dependency, reduce it to the smallest reproducing program; don't patch their code.
 
 ## 2. Versions and modules
 
@@ -45,20 +46,20 @@ tests, because the line is a minimum for every importer.
 | 1.24 | generic type aliases; `t.Context()`, `b.Loop()`, `t.Chdir`; `os.Root`; `omitzero`; `tool` lines in `go.mod`; `strings.SplitSeq`; `runtime.AddCleanup`; `crypto/rand.Text`; `slog.DiscardHandler` | `context.WithCancel` in tests, `for i := 0; i < b.N; i++`, `tools.go`, `SetFinalizer` |
 | 1.25 | `sync.WaitGroup.Go`; `testing/synctest`; `http.CrossOriginProtection`; `trace.NewFlightRecorder`; container-aware `GOMAXPROCS` | `wg.Add(1)` plus `defer wg.Done()`, sleeping in tests, hand-rolled CSRF checks |
 | 1.26 | `new(expr)`; `errors.AsType[*T]`; `slog.NewMultiHandler`; `Dialer.DialTCP`/`DialUDP` (`netip.AddrPort`); `go fix` modernizers | `ptr(v)` helpers, `var target *T; errors.As(err, &target)`, `ReverseProxy.Director` |
-| 1.27 | generic methods; `encoding/json/v2`; `uuid` (`New`, `NewV7`); `httptest.NewTestServer` & `synctest.Sleep`; `goroutineleak` profile | free functions for one type parameter, third-party UUID modules, manual HTTP/1 body drains |
+| 1.27 | generic methods; promoted fields in struct literals; `strings.CutLast`; `encoding/json/v2`; `uuid` (`New`, `NewV7`); `httptest.NewTestServer` & `synctest.Sleep`; `goroutineleak` profile | free functions for one type parameter, nested embedded literals, `LastIndex` slicing, third-party UUID modules, manual HTTP/1 body drains |
 
 - Pin tools with `go get -tool <path>` and run them with `go tool <name>`.
 - Commit `go.sum` and run `go mod tidy` after import changes. Add a `toolchain` line only
   when the build needs a newer toolchain than the `go` line.
-- **Look an API up before you call it.** `go doc <pkg>.<Symbol>` prints the signature and
-  doc comment for the versions `go.mod` selects, for the standard library and for
-  dependencies, and `go doc -src` prints the body. Don't write a signature, a default, or
-  an error value from memory.
-- **Find every use before you change a declaration.** `gopls references <file>:<line>:<col>`
-  lists them, `gopls implementation` lists the types behind an interface, and
-  `gopls workspace_symbol <name>` finds a declaration. `gopls help` lists the rest. Use
-  the gopls MCP tools instead when they are connected. Text search misses embedded
-  methods and interface calls, so when gopls is missing, say that the search was by text.
+- Develop several local modules together with `go work use ./dir`, never a `replace` to a
+  local path, and commit `go.work` only when the repository already does.
+- **Look an API up before you call it.** `go doc <pkg>.<Symbol>` (and `go doc -src`)
+  prints it for the versions `go.mod` selects. Don't write a signature, a default, or an
+  error value from memory.
+- **Find every use before you change a declaration** with `gopls references
+  <file>:<line>:<col>`, `gopls implementation`, and `gopls workspace_symbol`, or the gopls
+  MCP tools. Text search misses embedded methods and interface calls, so when gopls is
+  missing, say that the search was by text.
 - Check the standard library before adding a dependency. Add no framework, ORM, assertion
   library, or dependency-injection container unless the module already uses one. Replace
   `golang.org/x/exp` packages the standard library now provides.
@@ -115,9 +116,8 @@ func writeReport(path string, data []byte) (err error) {
 - **Never embed `sync.Mutex` in an exported struct**, because `Lock` joins your API.
 - **Strong types for units and IDs:** `time.Duration` and `type OrderID string`.
 - **Generics** when several types repeat one algorithm. Don't use type parameters to dodge
-  an interface that has methods. Since Go 1.27 a method can take its own type parameters,
-  as in `func (l List[T]) Map[U any](f func(T) U) List[U]`. Interface methods still
-  can't be generic, and a generic method can't satisfy an interface method.
+  an interface that has methods. Since Go 1.27 a method can take its own type
+  parameters, but it can't satisfy an interface method.
 
 ## 6. Errors and panics
 
@@ -147,9 +147,8 @@ func describe(err error) string {
 - **Exported functions return the `error` interface**, never `*MyError`, because a nil
   `*MyError` in an `error` is not `nil`.
 - **Ignore an error only with a reason.** Where errcheck reports the call, write
-  `//nolint:errcheck // why it is safe`, as on the response body in section 7. Where
-  errcheck already exempts it, such as `fmt.Println`, write no directive, because
-  nolintlint reports an unused one.
+  `//nolint:errcheck // why it is safe`, as on the response body in section 7, and none
+  where errcheck is silent.
 - **No in-band sentinels** such as `-1`, `""`, or `nil, nil` for "not found". Return
   `ok bool` or an error, and pick one for all the lookups on a type.
 - **`panic` only for programmer errors**, never for caller input, and never `recover` for
@@ -213,30 +212,33 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
   `ctx.Done()`.
 - Use typed atomics (`atomic.Int64`) for a lone counter and `sync.OnceValue` for lazy
   initialization. No goroutines in `init`.
-- When goroutine counts grow, inspect `pprof.Lookup("goroutineleak")`.
+- When goroutine counts grow, inspect the `goroutineleak` profile.
 
 ## 8. Data, I/O, and boundaries
 
-- Clone a slice or map at an API boundary when keeping it would share mutable state.
+- Clone a slice or map at an API boundary when keeping it would share mutable state. A
+  sub-slice shares its backing array, so return `slices.Clip(s[:n])` when a caller may
+  `append` to it.
 - Sort map keys before output, hashing, or golden files.
 - Spans are `time.Duration` and instants are `time.Time`. If a wire format forces a bare
   number, put the unit in the name.
 - **JSON:** give every request and response body a struct type, not `map[string]any`.
   Use `omitzero` only when zero means absent. Keep meaningful zeros on the wire.
-  Use a pointer when absence differs from explicit zero. Omit empty collections only by contract. New code
-  that needs strict decoding uses `encoding/json/v2` (note v2 defaults: nil slices marshal
-  as `[]`, nil maps as `{}`, `time.Duration` errors without `FormatDurationAsNano(true)`,
-  field matching is case-sensitive, and map order is non-deterministic unless
-  `Deterministic(true)`). Since Go 1.27, `encoding/json` runs on the v2 engine, so don't
-  assert on its error text.
+  Use a pointer when absence differs from explicit zero. Omit empty collections only by
+  contract, and return an empty slice where v1 `encoding/json` would marshal nil as
+  `null` but the contract says `[]`. New code that needs strict decoding uses
+  `encoding/json/v2`, whose defaults differ from v1 (`references/modern-go.md` lists
+  them). Since Go 1.27, `encoding/json` runs on the v2 engine, so don't assert on its
+  error text.
 - Open files with untrusted names through `os.OpenRoot(dir)`.
 - `crypto/rand` for secrets (`rand.Text()` for tokens), `math/rand/v2` for the rest.
-- **HTTP servers:** set `ReadHeaderTimeout`, shut down with `srv.Shutdown(ctx)`, route with
-  `mux.HandleFunc("GET /items/{id}", h)` and `r.PathValue("id")`, and wrap state-changing
-  browser endpoints in `http.NewCrossOriginProtection()`.
+- **HTTP servers:** set `ReadHeaderTimeout` and `IdleTimeout`, plus `ReadTimeout` and
+  `WriteTimeout` unless a handler streams. Cap request bodies with `http.MaxBytesReader`
+  and set headers before `WriteHeader`. Route with method patterns and `r.PathValue`,
+  and wrap state-changing browser endpoints in `http.NewCrossOriginProtection()`. Stop
+  on `signal.NotifyContext` and call `srv.Shutdown` with a fresh timeout.
 - **HTTP clients:** set a timeout, build requests with `http.NewRequestWithContext`, and
-  close every response body (since Go 1.27, HTTP/1 `Response.Body.Close` auto-drains small
-  unread bodies for connection reuse; suppress `errcheck` on read-only closes with a reason).
+  close every response body; Go 1.27 drains small unread HTTP/1 bodies on `Close`.
 - Read configuration once in `main` and pass it down.
 - Never use a cleanup or finalizer for work `Close` should do.
 
@@ -251,7 +253,7 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
 
 ## 10. Tests
 
-Follow project test policy first. Use the existing suite and permitted test forms.
+Follow project test policy and the existing suite first.
 
 - Prefer `package foo_test`, so tests use the public API.
 - Table-driven tests with named cases and `t.Run`.
@@ -261,9 +263,8 @@ Follow project test policy first. Use the existing suite and permitted test form
 - Run code that waits on timers inside `synctest.Test`, and advance fake time with
   `synctest.Sleep`. Keep real network I/O out of the bubble (use `httptest.NewTestServer`
   or `net.Pipe`), and don't call `t.Run` or `t.Parallel` inside it.
-- Test handlers with `httptest` (`httptest.NewTestServer` for in-memory fake-network tests),
-  not a mocked `http.Client`. Prefer a real temp directory or in-process server over an
-  interface added for mocking.
+- Test handlers with `httptest`, not a mocked `http.Client`. Prefer a real temp directory
+  or in-process server over an interface added for mocking.
 - Benchmarks use `for b.Loop()`. Where project test policy permits fuzzing, fuzz parsers of untrusted input.
 
 ## 11. Documentation and layout
@@ -287,5 +288,6 @@ Follow project test policy first. Use the existing suite and permitted test form
 - If weighing clarity vs abstraction, naming, or test failure messages → `references/google-go-style.md`
 - If designing defensive APIs, time handling, goroutine lifetimes, or performance → `references/uber-go-style.md`
 - If building pipelines, worker pools, cancellation, or shutdown flows → `references/concurrency-patterns.md`
+- If writing or reviewing an HTTP server, handler, middleware, or JSON request handling → `references/http-services.md`
 - If checking what Go 1.21–1.27 added and what `go fix` rewrites → `references/modern-go.md`
 - If looking up a rule's id, checking tool, and source → `references/rules.md`

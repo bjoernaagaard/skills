@@ -72,6 +72,13 @@ commit = "fd82e1351b3c513e750e028ae21710366483b184"
 date = "2026-02-02T20:17:52Z"
 
 [[source]]
+reference = "skills/go-best-practices/references/http-services.md"
+repo = "golang/go"
+path = "src/net/http/server.go"
+commit = "a0f022b238a07bbc3dda80de05e437e894d1a183"
+date = "2026-12-10T00:07:58Z"
+
+[[source]]
 reference = "skills/go-best-practices/SKILL.md"
 repo = "golang/website"
 path = "_content/doc/modules/layout.md"

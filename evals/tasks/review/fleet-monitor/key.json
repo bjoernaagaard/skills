@@ -78,15 +78,15 @@
   },
   {
     "file": "server.go",
-    "firstLine": 41,
-    "lastLine": 41,
+    "firstLine": 43,
+    "lastLine": 43,
     "class": "unchecked-type-assertion",
     "foundBy": "golangci-lint forcetypeassert"
   },
   {
     "file": "server.go",
-    "firstLine": 51,
-    "lastLine": 51,
+    "firstLine": 53,
+    "lastLine": 53,
     "class": "request-body-read-without-limit",
     "foundBy": "reader"
   }

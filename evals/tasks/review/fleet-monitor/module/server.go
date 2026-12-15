@@ -23,7 +23,9 @@ func NewServer(addr string, m *Monitor) *http.Server {
 		Addr:              addr,
 		Handler:           http.NewCrossOriginProtection().Handler(mux),
 		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      5 * time.Second,
+		IdleTimeout:       60 * time.Second,
 	}
 }
 

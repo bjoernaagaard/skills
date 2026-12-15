@@ -87,6 +87,10 @@ package behind a safe API.
 | `with` blocks | For a manager that only releases a resource, release where the block ends: put the block in its own function with `defer` right after the acquisition succeeds, and check `Close` on a resource you wrote. When `__exit__` can swallow the exception or act on it, write that handling out in Go |
 | `//` and `%` (floor toward negative infinity) | Go's `/` and `%` truncate toward zero; adjust when operands can be negative |
 | `len(s)`, `s[i]` on `str` (code points) | `len` and indexing count bytes; use `utf8.RuneCountInString` and `for i, r := range s`, or `[]rune(s)` |
+| `a[i:j]` (a copy) | A sub-slice that shares `a`'s array; `slices.Clone` it when either side is later written or appended to |
+| `defaultdict`, `setdefault` | The zero value of a missing key: `counts[k]++`, `groups[k] = append(groups[k], v)`. Reading a `defaultdict` key inserts it, so add the key explicitly where `len` or iteration sees it |
+| `str(n)`, `int(s)` | `strconv.Itoa`, `strconv.Atoi` or `ParseInt`; `string(n)` makes a code point, not digits |
+| `strftime`, `strptime` | `Time.Format` and `time.Parse` with a reference-time layout (`"2006-01-02 15:04"`); translate each directive and check padding and locale names |
 
 ### From Java, JavaScript, TypeScript, and Rust
 
@@ -98,7 +102,9 @@ package behind a safe API.
   `context.Context`, with goroutines only where the original ran work concurrently;
   numbers become a sized integer or `float64`, chosen on purpose; `length` and indexes on
   strings count UTF-16 code units, so convert with `unicode/utf16` where they are observable; union types become an
-  interface with a type switch or a struct with a kind field.
+  interface with a type switch or a struct with a kind field; `slice()` copies but a Go
+  sub-slice shares its array; `Array.prototype.sort` is stable, so a comparator becomes
+  `slices.SortStableFunc` with `cmp.Compare`, chaining keys with `cmp.Or`.
 - Rust: `Result` becomes `(T, error)`; `Option` becomes comma-ok; traits become small
   interfaces or generic constraints; enums with data become an interface with one type
   per variant; `Drop` becomes `Close` plus `defer`. Lifetimes and ownership annotations

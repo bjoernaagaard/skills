@@ -81,10 +81,13 @@ The rules draw from [Effective Go](https://go.dev/doc/effective_go), the
 [Go Code Review Comments](https://go.dev/wiki/CodeReviewComments) wiki, the
 [Google](https://google.github.io/styleguide/go/) and
 [Uber](https://github.com/uber-go/guide/blob/master/style.md) style guides,
-[Organizing a Go module](https://go.dev/doc/modules/layout), and the
-[Go release notes](https://go.dev/doc/devel/release). Where the older style guides lag on
+[Organizing a Go module](https://go.dev/doc/modules/layout), the
+[Go release notes](https://go.dev/doc/devel/release), and the `net/http` package
+documentation. Flavio Copes' [Go Handbook](https://flaviocopes.com/go/), a Go 1.27
+walkthrough, was the practitioner cross-check for `references/http-services.md` and for
+the slice, JSON and workspace rules. Where the older style guides lag on
 Go 1.21–1.27 idioms, the Go release notes and toolchain (`go fix`, `go vet`) are the
-primary authority. Nearly half of the entries in `references/rules.md` (marked `ours`) are
+primary authority. About half of the entries in `references/rules.md` (marked `ours`) are
 this project's stricter house defaults where upstream guides stay permissive or silent.
 The project follows the design of
 [Beautiful Rust](https://github.com/morganlinton/BeautifulRust).
