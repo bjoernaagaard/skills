@@ -9,6 +9,9 @@ release = "1.27.4"
 [golangci-lint]
 release = "2.15.0"
 
+[jactionlint]
+release = "2.7.2"
+
 # One table per upstream file that a digest reads. `commit` is the last commit touching
 # `path` and `date` is its committer date in UTC. `reference` is a digest or a list of them.
 
