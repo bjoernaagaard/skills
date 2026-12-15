@@ -1,13 +1,17 @@
 ---
 name: go-best-practices
-description: Write idiomatic, maintainable Go (.go files, packages, errors, goroutines, context, generics, tests, golangci-lint). Use whenever writing, debugging, or refactoring Go. Not for Go code/PR reviews (go-review) or porting from another language (go-port).
+description: >
+  Writes and fixes idiomatic modern Go: packages, errors, goroutines, context,
+  generics, HTTP services, and tests. Use when asked to write or fix Go code,
+  add an endpoint to a Go service, stop a goroutine leak, or pick a Go API or go line.
+  Not for reviewing Go code or PRs (use go-review) or porting code to Go (use go-port).
 ---
 
 # Go best practices
 
 Follow Effective Go, Go Code Review Comments, and the Google and Uber style guides. The
 Go 1.21–1.27 release notes and the toolchain win on modern idioms, and this file records
-stricter house defaults (`ours` in `references/rules.md`).
+stricter house defaults, marked `ours` in the rule index.
 
 ## 1. Before you hand back code
 
@@ -23,10 +27,10 @@ govulncheck ./...       # when dependencies or security-relevant code changed
 ```
 
 - Pin CLI tools ([golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later,
-  `govulncheck`, `gopls`) in `mise.toml` `[tools]` (or `go get -tool`), never unpinned `@latest`
+  `govulncheck`, `gopls`) in `mise.toml` `[tools]`, never unpinned `@latest`
   installs. For Git hooks and checks, prefer `hk` (`hk install --mise`) with `[tasks.lint]` and
   `[tasks.fix]` delegating to `hk`. If a tool is missing, say which one and skip it.
-- Fix a finding rather than silencing it. Except for the read-only `Close()` `errcheck` cases in §6, get prior approval before suppressing a line, and name the linter and reason: `//nolint:gosec // G404: jitter, not a secret`.
+- Fix a finding rather than silencing it. Except for the `errcheck` cases in §6, get prior approval before suppressing a line, and name the linter and reason: `//nolint:gosec // G404: jitter, not a secret`.
 - Let `go fix ./...` do modernization instead of editing by hand.
 - A race report is a bug, never noise.
 - **Be able to explain every changed line** of your diff. When a failure seems to come from Go or a
@@ -56,9 +60,8 @@ tests, because the line is a minimum for every importer.
 - **Look an API up before you call it.** `go doc <pkg>.<Symbol>` (and `go doc -src`)
   prints it for the versions `go.mod` selects. Don't write a signature, a default, or an
   error value from memory.
-- **Find every use before you change a declaration** with `gopls references
-  <file>:<line>:<col>`, `gopls implementation`, and `gopls workspace_symbol`, or the gopls
-  MCP tools. Text search misses embedded methods and interface calls, so when gopls is
+- **Find every use before you change a declaration** with `gopls references`,
+  `implementation`, and `workspace_symbol`, or the gopls MCP tools. Text search misses embedded methods and interface calls, so when gopls is
   missing, say that the search was by text.
 - Check the standard library before adding a dependency. Add no framework, ORM, assertion
   library, or dependency-injection container unless the module already uses one. Replace
@@ -146,9 +149,9 @@ func describe(err error) string {
 
 - **Exported functions return the `error` interface**, never `*MyError`, because a nil
   `*MyError` in an `error` is not `nil`.
-- **Ignore an error only with a reason.** Where errcheck reports the call, write
-  `//nolint:errcheck // why it is safe`, as on the response body in section 7, and none
-  where errcheck is silent.
+- **Ignore an error only with a reason.** Only a read-only close (`resp.Body.Close`,
+  `File.Close`, `os.Root.Close`) or a best-effort `os.Remove` gets
+  `//nolint:errcheck // why it is safe`, as in section 7.
 - **No in-band sentinels** such as `-1`, `""`, or `nil, nil` for "not found". Return
   `ok bool` or an error, and pick one for all the lookups on a type.
 - **`panic` only for programmer errors**, never for caller input, and never `recover` for
@@ -227,8 +230,8 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
   Use a pointer when absence differs from explicit zero. Omit empty collections only by
   contract, and return an empty slice where v1 `encoding/json` would marshal nil as
   `null` but the contract says `[]`. New code that needs strict decoding uses
-  `encoding/json/v2`, whose defaults differ from v1 (`references/modern-go.md` lists
-  them). Since Go 1.27, `encoding/json` runs on the v2 engine, so don't assert on its
+  `encoding/json/v2`; if you rely on its defaults, read `references/modern-go.md`
+  first. Since Go 1.27, `encoding/json` runs on the v2 engine, so don't assert on its
   error text.
 - Open files with untrusted names through `os.OpenRoot(dir)`.
 - `crypto/rand` for secrets (`rand.Text()` for tokens), `math/rand/v2` for the rest.
@@ -238,7 +241,7 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
   and wrap state-changing browser endpoints in `http.NewCrossOriginProtection()`. Stop
   on `signal.NotifyContext` and call `srv.Shutdown` with a fresh timeout.
 - **HTTP clients:** set a timeout, build requests with `http.NewRequestWithContext`, and
-  close every response body; Go 1.27 drains small unread HTTP/1 bodies on `Close`.
+  close every response body.
 - Read configuration once in `main` and pass it down.
 - Never use a cleanup or finalizer for work `Close` should do.
 

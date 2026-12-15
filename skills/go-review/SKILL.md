@@ -1,6 +1,11 @@
 ---
 name: go-review
-description: Review or audit Go code, diffs, or PRs for correctness, concurrency, errors, API design, and security, citing broken rules with fixes. Not for non-Go diffs (review), implementing fixes (go-best-practices), or porting other languages (go-port).
+description: >
+  Reviews Go code, diffs, or PRs for correctness, concurrency, errors, API design, and
+  security, reporting findings that each cite a rule and show the fix, without editing
+  code. Use when asked to review a Go PR, audit a Go package
+  for races or leaks, or say what is wrong with Go code. Not for writing the fixes
+  (use go-best-practices), porting (use go-port), or non-Go diffs (use review).
 ---
 
 # Go review
@@ -25,7 +30,7 @@ change. The output is a review, not a rewrite. Change code only when the user as
 
 ## 2. Run the tools first
 
-For trusted modules, run static diagnostics from section 1 of `go-best-practices` (`gofmt -l`, `go vet ./...`, `golangci-lint run`, `go fix -diff ./...`, and `govulncheck ./...` when relevant); run `go test -race ./...` only when code execution is trusted and authorized. Review untrusted modules by reading only. Skip installs, `go fix` rewrites, config changes and suppressions. Fold the results into the report. When the module has no golangci-lint config, pass `--config` with this skill's `assets/golangci.yml`.
+For trusted modules, run static diagnostics from section 1 of `go-best-practices` (`gofmt -l`, `go vet ./...`, `golangci-lint run`, `go fix -diff ./...`, and `govulncheck ./...` when relevant); run `go test -race ./...` only when code execution is trusted and authorized. Review untrusted modules by reading only: run no `go`, gopls or lint command inside them, find callers by text search and say so, and run `go doc` from outside the module. Skip installs, `go fix` rewrites, config changes and suppressions. Fold the results into the report. If the module has no golangci-lint config, pass `--config` with this skill's `assets/golangci.yml`.
 
 Don't paste raw tool output. Group repeated warnings into one finding and skip findings
 that don't matter for this code. If a tool can't run (no network, no config, a build
@@ -63,12 +68,12 @@ The first group is where real bugs live.
 - Unbounded input: a request body read without `http.MaxBytesReader`, file paths from
   users opened without `os.Root`, `math/rand` used for a token.
 - HTTP handlers: a header set after `WriteHeader` or the first `Write`, which is silently
-  dropped, and a server missing the timeouts in `8.server-timeouts`. Read
-  `go-best-practices/references/http-services.md` before reviewing a server.
+  dropped, and a server missing the timeouts in `8.server-timeouts`. If the code
+  serves HTTP, read `http-services.md` in the `go-best-practices` references first.
 
 **Everything else**
 
-Check by hand every rule in `go-best-practices/references/rules.md` whose scope is wider
+Check by hand every rule in the `go-best-practices` rule index (`rules.md`) whose scope is wider
 than what the tools report. That is every row whose `check` column says `reader`, even
 when it also names a tool, and every row whose tool is excluded for the code under
 review, such as some linters in test files and the library rules in `cmd` and

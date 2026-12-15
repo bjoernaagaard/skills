@@ -33,7 +33,6 @@ Effective Go is the Go team's original tutorial on writing clear, idiomatic Go. 
 - Use a type switch (`switch v := x.(type)`) to branch on the dynamic type of an interface value.
 - The comma-ok form `v, ok := x.(T)` avoids a panic when the type is wrong.
 
-
 ## Functions
 
 - A function can return several values. The usual pair is a result and an `error`, and the error comes last.

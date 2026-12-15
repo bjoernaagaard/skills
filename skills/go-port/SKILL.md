@@ -1,6 +1,11 @@
 ---
 name: go-port
-description: Port or translate code from C/C++/Python/Java/TS/Node.js/Rust or older Go into idiomatic modern Go preserving behavior, error values, small interfaces, and matching tests. Not for greenfield Go edits (go-best-practices) or Go diff reviews (go-review).
+description: >
+  Ports code from C, C++, Python, Java, JavaScript, TypeScript, Rust, or older Go to
+  idiomatic modern Go with the same observable behavior, porting the tests first. Use
+  when asked to port, translate, or rewrite code in Go, or to migrate old Go off
+  io/ioutil and interface{}. Not for new Go code (use go-best-practices) or reviewing
+  Go (use go-review).
 ---
 
 # Go port
