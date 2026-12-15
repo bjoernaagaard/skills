@@ -77,7 +77,7 @@ run automatically even where no separate prose bullet in `SKILL.md` names them.
 | 2.uuid | Use the standard uuid package | reader | R |
 | 2.cut-last | Use `strings.CutLast` instead of `LastIndex` and slicing | reader | R |
 | 2.leak-profile | Use the goroutineleak profile when diagnosing leaks | reader | R |
-| 2.pin-tools | Pin tools with go get `-tool` | reader | ours |
+| 2.pin-tools | Pin tools `mise` doesn't provide with go get `-tool` | reader | ours |
 | 2.sum | Commit `go.sum` | reader | ours |
 | 2.tidy | Run go mod tidy after import changes | reader | ours |
 | 2.toolchain | Add a toolchain line only when needed | reader | ours |

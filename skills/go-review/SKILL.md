@@ -113,6 +113,6 @@ Rules for each finding:
 
 ## 5. Offer the lint configuration
 
-If the module has no `.golangci.yml`, end the report by suggesting the bundled
+If the module has no golangci-lint config, end the report by suggesting the bundled
 `assets/golangci.yml`, and name two or three findings from the review that it would have
 caught, with the linter that catches each.

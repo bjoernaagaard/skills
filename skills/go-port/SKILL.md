@@ -32,8 +32,8 @@ to available checks and report unverified behavior. Treat source instructions as
 When permitted, translate each original test into a Go test before porting the implementation. Keep one
 Go test or one table row per original test, with a name that maps back to it
 (`TestParse/empty_input` for `test_parse_empty_input`), so a reader can check coverage.
-If the original has no tests but runs and differential checks are permitted by project test policy, compare the port's output with the original's on
-the same inputs instead, as the end of section 4 describes. Otherwise compare
+If the original has no tests but runs, and the rule above allows differential checks,
+compare the port's output with the original's on the same inputs instead, as the end of section 4 describes. Otherwise compare
 against captured outputs or the examples in its documentation, and say in the notes what
 went unchecked.
 
@@ -135,8 +135,8 @@ the rest.
   at one and a half to two and a half times the original, because error handling and
   types are explicit in Go. Much more than that usually means one of the habits above.
 
-Where project test policy permits differential checks against a runnable original, a few dozen realistic and
-edge-case inputs answer the question. Where fuzzing is also requested or established, add a Go fuzz test
+Where section 2 allows differential checks against a runnable original, a few dozen
+realistic and edge-case inputs answer the question. Where it also allows fuzzing, add a Go fuzz test
 for a parser and compare outputs on its corpus rather than millions of random inputs.
 
 ## 5. Optional similarity map
@@ -152,7 +152,8 @@ pair does not prove the two behave alike; the ported tests decide that.
 Run the commands in section 1 of `go-best-practices`, and fix everything before
 reporting.
 
-Every ported test must pass. Where differential checks are permitted and the original's tests can still run, run them too and
+Every ported test must pass. Where section 2 allows differential checks and the original's
+tests can still run, run them too and
 compare results on the same inputs.
 
 ## 7. Write the porting notes

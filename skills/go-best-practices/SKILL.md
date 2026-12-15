@@ -29,7 +29,7 @@ govulncheck ./...       # when dependencies or security-relevant code changed
 - Fix a finding rather than silencing it. Except for the read-only `Close()` `errcheck` cases in §6, get prior approval before suppressing a line, and name the linter and reason: `//nolint:gosec // G404: jitter, not a secret`.
 - Let `go fix ./...` do modernization instead of editing by hand.
 - A race report is a bug, never noise.
-- **Explain every changed line** of your diff. When a failure seems to come from Go or a
+- **Be able to explain every changed line** of your diff. When a failure seems to come from Go or a
   dependency, reduce it to the smallest reproducing program; don't patch their code.
 
 ## 2. Versions and modules
@@ -48,7 +48,7 @@ tests, because the line is a minimum for every importer.
 | 1.26 | `new(expr)`; `errors.AsType[*T]`; `slog.NewMultiHandler`; `Dialer.DialTCP`/`DialUDP` (`netip.AddrPort`); `go fix` modernizers | `ptr(v)` helpers, `var target *T; errors.As(err, &target)`, `ReverseProxy.Director` |
 | 1.27 | generic methods; promoted fields in struct literals; `strings.CutLast`; `encoding/json/v2`; `uuid` (`New`, `NewV7`); `httptest.NewTestServer` & `synctest.Sleep`; `goroutineleak` profile | free functions for one type parameter, nested embedded literals, `LastIndex` slicing, third-party UUID modules, manual HTTP/1 body drains |
 
-- Pin tools with `go get -tool <path>` and run them with `go tool <name>`.
+- Pin tools `mise` lacks with `go get -tool <path>`; run them with `go tool <name>`.
 - Commit `go.sum` and run `go mod tidy` after import changes. Add a `toolchain` line only
   when the build needs a newer toolchain than the `go` line.
 - Develop several local modules together with `go work use ./dir`, never a `replace` to a
@@ -212,7 +212,7 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
   `ctx.Done()`.
 - Use typed atomics (`atomic.Int64`) for a lone counter and `sync.OnceValue` for lazy
   initialization. No goroutines in `init`.
-- When goroutine counts grow, inspect the `goroutineleak` profile.
+- When goroutines pile up, inspect the `goroutineleak` profile.
 
 ## 8. Data, I/O, and boundaries
 
@@ -253,7 +253,7 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
 
 ## 10. Tests
 
-Follow project test policy and the existing suite first.
+Follow project test policy and the suite first.
 
 - Prefer `package foo_test`, so tests use the public API.
 - Table-driven tests with named cases and `t.Run`.
