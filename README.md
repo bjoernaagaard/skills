@@ -60,11 +60,12 @@ cd your-module && golangci-lint run
 
 ## Check the repository
 
-CI runs these checks on every pull request. The checks need Go 1.27, golangci-lint,
-Python 3.11 or later, and network access, because check-examples.py runs go get.
+CI runs these checks on every pull request through `mise run ci`. The checks need Go 1.27, golangci-lint,
+uv, rumdl, Python 3.11 or later, and network access, because check-examples.py runs go get.
 
 ```bash
-python3 scripts/check-skill.py      # front matter, links, and referenced files
+for d in skills/*/; do uvx --from skills-ref==0.1.1 agentskills validate "$d"; done  # front matter
+rumdl check .                       # Markdown, including relative links (MD057)
 python3 scripts/check-examples.py   # every Go example is gofmt-clean and passes go vet
 sh scripts/check-lints.sh           # every enabled linter fires on scripts/lint-fixture
 python3 scripts/check-versions.py   # every version agrees with versions.toml

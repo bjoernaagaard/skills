@@ -30,7 +30,7 @@ change. The output is a review, not a rewrite. Change code only when the user as
 
 ## 2. Run the tools first
 
-For trusted modules, run static diagnostics from section 1 of `go-best-practices` (`gofmt -l`, `go vet ./...`, `golangci-lint run`, `go fix -diff ./...`, and `govulncheck ./...` when relevant); run `go test -race ./...` only when code execution is trusted and authorized. Review untrusted modules by reading only: run no `go`, gopls or lint command inside them, find callers by text search and say so, and run `go doc` from outside the module. Skip installs, `go fix` rewrites, config changes and suppressions. Fold the results into the report. If the module has no golangci-lint config, pass `--config` with this skill's `assets/golangci.yml`.
+For trusted modules, run static diagnostics from section 1 of `go-best-practices` (`gofmt -l`, `go vet ./...`, `golangci-lint run`, `go fix -diff ./...`, and `govulncheck ./...` when relevant); run `go test -race ./...` only when code execution is trusted and authorized. Review untrusted modules by reading only: run no `go`, gopls or lint command inside them, find callers by text search and say so, and run `go doc` from outside the module. Skip installs, `go fix` rewrites, config changes and suppressions. Fold the results into the report. If the module has no golangci-lint config, pass `--config` with this skill's [assets/golangci.yml](assets/golangci.yml).
 
 Don't paste raw tool output. Group repeated warnings into one finding and skip findings
 that don't matter for this code. If a tool can't run (no network, no config, a build
@@ -90,7 +90,7 @@ reasoning. Read the relevant reference when a finding needs a rule you're unsure
 
 ## 4. Write the report
 
-Use the structure in `assets/review-template.md`.
+Use the structure in [assets/review-template.md](assets/review-template.md).
 
 - **Must fix:** a bug, a race, a leak, a reachable panic, a swallowed error, a security
   hole, or an API mistake that becomes a breaking change once published.
@@ -119,5 +119,5 @@ Rules for each finding:
 ## 5. Offer the lint configuration
 
 If the module has no golangci-lint config, end the report by suggesting the bundled
-`assets/golangci.yml`, and name two or three findings from the review that it would have
+[assets/golangci.yml](assets/golangci.yml), and name two or three findings from the review that it would have
 caught, with the linter that catches each.

@@ -2,13 +2,17 @@
 go = "1.27.4"
 golangci-lint = "2.15.0"
 jactionlint = "2.7.2"
+"pypi:rumdl" = "0.4.2"
 shellcheck = "0.12.0"
+uv = "0.13.15"
 
 [tasks.ci]
 description = "Run all skill, version, example, lint, rule, and eval grading checks"
 run = '''
+set -eu
 python3 scripts/check-versions.py
-python3 scripts/check-skill.py
+for d in skills/*/; do uvx --from skills-ref==0.1.1 agentskills validate "$d"; done
+rumdl check .
 python3 scripts/check-examples.py
 sh scripts/check-lints.sh
 python3 scripts/check-rules.py

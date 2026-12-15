@@ -230,7 +230,7 @@ func fetch(ctx context.Context, url string) ([]byte, error) {
   Use a pointer when absence differs from explicit zero. Omit empty collections only by
   contract, and return an empty slice where v1 `encoding/json` would marshal nil as
   `null` but the contract says `[]`. New code that needs strict decoding uses
-  `encoding/json/v2`; if you rely on its defaults, read `references/modern-go.md`
+  `encoding/json/v2`; if you rely on its defaults, read [references/modern-go.md](references/modern-go.md)
   first. Since Go 1.27, `encoding/json` runs on the v2 engine, so don't assert on its
   error text.
 - Open files with untrusted names through `os.OpenRoot(dir)`.
@@ -286,11 +286,11 @@ Follow project test policy and the suite first.
 
 ## Look up the rest
 
-- If you need language idioms, embedding, or goroutine fundamentals → `references/effective-go.md`
-- If checking the Go team's review checklist → `references/code-review-comments.md`
-- If weighing clarity vs abstraction, naming, or test failure messages → `references/google-go-style.md`
-- If designing defensive APIs, time handling, goroutine lifetimes, or performance → `references/uber-go-style.md`
-- If building pipelines, worker pools, cancellation, or shutdown flows → `references/concurrency-patterns.md`
-- If writing or reviewing an HTTP server, handler, middleware, or JSON request handling → `references/http-services.md`
-- If checking what Go 1.21–1.27 added and what `go fix` rewrites → `references/modern-go.md`
-- If looking up a rule's id, checking tool, and source → `references/rules.md`
+- If you need language idioms, embedding, or goroutine fundamentals → [references/effective-go.md](references/effective-go.md)
+- If checking the Go team's review checklist → [references/code-review-comments.md](references/code-review-comments.md)
+- If weighing clarity vs abstraction, naming, or test failure messages → [references/google-go-style.md](references/google-go-style.md)
+- If designing defensive APIs, time handling, goroutine lifetimes, or performance → [references/uber-go-style.md](references/uber-go-style.md)
+- If building pipelines, worker pools, cancellation, or shutdown flows → [references/concurrency-patterns.md](references/concurrency-patterns.md)
+- If writing or reviewing an HTTP server, handler, middleware, or JSON request handling → [references/http-services.md](references/http-services.md)
+- If checking what Go 1.21–1.27 added and what `go fix` rewrites → [references/modern-go.md](references/modern-go.md)
+- If looking up a rule's id, checking tool, and source → [references/rules.md](references/rules.md)
