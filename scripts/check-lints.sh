@@ -1,13 +1,11 @@
 #!/bin/sh
-# Verifies skills/go-review/assets/golangci.yml and checks that every linter it enables
-# reports a violation in scripts/lint-fixture.
+# Checks that every linter enabled in skills/go-review/assets/golangci.yml reports a violation in
+# scripts/lint-fixture (schema verification runs natively via hk step `golangci_config_verify`).
 set -eu
 
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 config=$root/skills/go-review/assets/golangci.yml
 fixture=$root/scripts/lint-fixture
-
-golangci-lint config verify --config "$config"
 
 status=0
 output=$(cd "$fixture" && golangci-lint run --config "$config" \

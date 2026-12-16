@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Gap: checks versions.toml pins against prose/configs, flags stray Go/golangci-lint versions, and polls upstream doc commits; no native tool enforces prose pins plus commit-digest drift.
+# Upstream: https://github.com/renovatebot/renovate
 """Check that every version in the repository agrees with versions.toml.
 
 Without arguments it needs no network. It checks each pin below, then scans every file in

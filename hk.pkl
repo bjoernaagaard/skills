@@ -3,6 +3,29 @@ import "hk:/Builtins.pkl"
 
 steps {
   ["jactionlint"] = Builtins.jactionlint
+  ["golangci_config_verify"] {
+    glob = List("skills/go-review/assets/golangci.yml")
+    check = new CommandSpec {
+      command = new Command {
+        argv = List("golangci-lint", "config", "verify", "--config", "skills/go-review/assets/golangci.yml")
+      }
+      effect = "read"
+    }
+  }
+  ["bespoke-script-header"] {
+    glob = List("scripts/**")
+    exclude = List(
+      "scripts/check-examples.py",
+      "scripts/check-lints.sh",
+      "scripts/check-rules.py",
+      "scripts/lint-fixture/**",
+      "scripts/rule-ids.txt",
+    )
+    check = new CommandSpec {
+      command = #"rg --no-config -U --files-without-match '^(#|//) Gap: .+\n(#|//) Upstream: https?://\S+' {{files}} && exit 1 || [ $? -eq 1 ]"#
+      effect = "read"
+    }
+  }
   ["ci_contract"] {
     check = new CommandSpec {
       command = new Command {
