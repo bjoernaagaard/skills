@@ -1,0 +1,20 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  ["jactionlint"] = Builtins.jactionlint
+  ["ci_contract"] {
+    check = new CommandSpec {
+      command = new Command {
+        argv = List("pkl", "test", "--external-module-reader", "hk=hk read", "ci-contract.pkl")
+      }
+      effect = "read"
+    }
+  }
+}
+
+hooks {
+  ["pre-push"] {
+    steps = module.steps
+  }
+}

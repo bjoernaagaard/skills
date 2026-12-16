@@ -9,6 +9,9 @@ release = "1.27.4"
 [golangci-lint]
 release = "2.15.0"
 
+[hk]
+release = "2.17.0"
+
 [jactionlint]
 release = "2.7.2"
 
