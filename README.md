@@ -12,7 +12,7 @@ skills/
 ├── go-review/           # writes a review in which every finding cites a rule and shows the fix
 │   └── assets/          # the review template and golangci.yml
 └── go-port/             # ports C, C++, Python, Java, JS, TS, Rust, or older Go, tests first
-scripts/                 # the checks that CI runs
+scripts/                 # the checks the gate runs
 ```
 
 The review skill and the port skill take their style rules from `go-best-practices`, so
@@ -60,7 +60,7 @@ cd your-module && golangci-lint run
 
 ## Check the repository
 
-CI runs these checks on every pull request through `hk check --all --profile ci`. The checks need Go 1.27, golangci-lint,
+`git push` runs these checks through the hk `pre-push` hook, which runs the full gate, `hk check --all --profile ci` (the default profile; `--profile '!ci'` skips the slow checks). The checks need Go 1.27, golangci-lint,
 hk, uv, rumdl, Python 3.11 or later, and network access, because check-examples.py runs go get.
 
 ```bash
@@ -72,9 +72,9 @@ python3 scripts/check-versions.py   # every version agrees with versions.toml
 python3 scripts/check-rules.py      # the rule table is well formed, its ids match scripts/rule-ids.txt, and its tool names exist
 ```
 
-Dispatch `upstream.yml` with `cafe ci dispatch upstream.yml` to compare `versions.toml` with
-the newest Go release, golangci-lint release and upstream guides. The check names what
-moved. Run `python3 scripts/check-versions.py --upstream` to see the same report.
+Run `python3 scripts/check-versions.py --upstream` by hand before changing the pins in
+`versions.toml` to compare them with the newest Go release, golangci-lint release and
+upstream guides. The report names what moved. It needs network access and is not part of the gate.
 
 ## Sources
 

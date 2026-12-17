@@ -1,6 +1,9 @@
 amends "hk:/Config.pkl"
 import "hk:/Builtins.pkl"
 
+// No forge CI and no self-hosted runners: the pre-push hook is the gate, so it runs the full ci profile.
+profiles = List("ci")
+
 steps {
   ["jactionlint"] = Builtins.jactionlint
   ["golangci_config_verify"] {
