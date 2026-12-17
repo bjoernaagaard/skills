@@ -26,6 +26,55 @@ steps {
       effect = "read"
     }
   }
+  ["versions"] {
+    check = new CommandSpec {
+      command = new Command { argv = List("python3", "scripts/check-versions.py") }
+      effect = "read"
+    }
+  }
+  ["agentskills"] {
+    glob = List("skills/**")
+    check = new CommandSpec {
+      command = "for d in skills/*/; do uvx --from skills-ref==0.1.1 agentskills validate \"$d\" || exit 1; done"
+      effect = "read"
+    }
+  }
+  ["rumdl"] {
+    check = new CommandSpec {
+      command = new Command { argv = List("rumdl", "check", ".") }
+      effect = "read"
+    }
+  }
+  // golangci-lint refuses to run twice at once on scripts/lint-fixture, so rules follows lints.
+  ["rules"] {
+    profiles = List("ci")
+    depends = "lints"
+    check = new CommandSpec {
+      command = new Command { argv = List("python3", "scripts/check-rules.py") }
+      effect = "read"
+    }
+  }
+  ["examples"] {
+    profiles = List("ci")
+    check = new CommandSpec {
+      command = new Command { argv = List("python3", "scripts/check-examples.py") }
+      effect = "read"
+    }
+  }
+  ["lints"] {
+    profiles = List("ci")
+    check = new CommandSpec {
+      command = new Command { argv = List("sh", "scripts/check-lints.sh") }
+      effect = "read"
+    }
+  }
+  ["eval_grading"] {
+    profiles = List("ci")
+    check = new CommandSpec {
+      command = #"python3 evals/grade.py --prepare "$(mktemp -d)""#
+      effect = "read"
+    }
+  }
   ["ci_contract"] {
     check = new CommandSpec {
       command = new Command {

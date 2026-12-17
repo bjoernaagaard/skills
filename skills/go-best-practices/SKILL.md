@@ -27,9 +27,9 @@ govulncheck ./...       # when dependencies or security-relevant code changed
 ```
 
 - Pin CLI tools ([golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later,
-  `govulncheck`, `gopls`) in `mise.toml` `[tools]`, never unpinned `@latest`
-  installs. For Git hooks and checks, prefer `hk` (`hk install --mise`) with `[tasks.lint]` and
-  `[tasks.fix]` delegating to `hk`. If a tool is missing, say which one and skip it.
+  `govulncheck`, `gopls`) in the repository's tool manifest, never unpinned `@latest`
+  installs. For Git hooks and checks, prefer `hk` (`hk install`) with the checks in `hk.pkl`.
+  If a tool is missing, say which one and skip it.
 - Fix a finding rather than silencing it. Except for the `errcheck` cases in §6, get prior approval before suppressing a line, and name the linter and reason: `//nolint:gosec // G404: jitter, not a secret`.
 - Let `go fix ./...` do modernization instead of editing by hand.
 - A race report is a bug, never noise.
@@ -52,7 +52,7 @@ tests, because the line is a minimum for every importer.
 | 1.26 | `new(expr)`; `errors.AsType[*T]`; `slog.NewMultiHandler`; `Dialer.DialTCP`/`DialUDP` (`netip.AddrPort`); `go fix` modernizers | `ptr(v)` helpers, `var target *T; errors.As(err, &target)`, `ReverseProxy.Director` |
 | 1.27 | generic methods; promoted fields in struct literals; `strings.CutLast`; `encoding/json/v2`; `uuid` (`New`, `NewV7`); `httptest.NewTestServer` & `synctest.Sleep`; `goroutineleak` profile | free functions for one type parameter, nested embedded literals, `LastIndex` slicing, third-party UUID modules, manual HTTP/1 body drains |
 
-- Pin tools `mise` lacks with `go get -tool <path>`; run them with `go tool <name>`.
+- Pin tools the host package manager lacks with `go get -tool <path>`; run them with `go tool <name>`.
 - Commit `go.sum` and run `go mod tidy` after import changes. Add a `toolchain` line only
   when the build needs a newer toolchain than the `go` line.
 - Develop several local modules together with `go work use ./dir`, never a `replace` to a

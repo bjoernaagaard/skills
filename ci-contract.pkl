@@ -6,11 +6,10 @@ import "hk.pkl"
 
 local parser = new yaml.Parser { useMapping = true }
 local workflows = read*(".github/workflows/*.y*ml")
-local tools = read("mise.toml").text.split("[tools]")[1].split("\n[")[0]
 local contract = hk.steps["ci_contract"]
 
-// Keep each shell step to one mise invocation. Move shell logic into a task.
-local launch = Regex(#"mise +(?:trust|install|(?:exec|x) +-- +[\w./-]+|run +[\w:-]+)(?: +[\w./=:+-]+)*"#)
+// Keep each shell step to one hk gate or one repository script. Move shell logic into an hk step.
+local launch = Regex(#"hk check --all --profile ci|python3 scripts/check-versions\.py --upstream"#)
 local action = Regex(#"[\w./-]+@[0-9a-f]{40}"#)
 
 facts {
@@ -21,11 +20,6 @@ facts {
     contract.glob == null && contract.profiles == null && !contract.allow_failure
     contract.check.effect == "read" && contract.fix == null
     contract.check.command.argv == List("pkl", "test", "--external-module-reader", "hk=hk read", "ci-contract.pkl")
-  }
-  ["pinned tools"] {
-    for (name in List("hk", "pkl", "shellcheck", "jactionlint")) {
-      tools.contains(Regex(#"(?m)^\#(name) *= *"\d+\.\d+\.\d+" *$"#))
-    }
   }
   for (path, file in workflows) {
     for (name, job in parser.parse(file.text)["jobs"]) {
