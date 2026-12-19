@@ -60,8 +60,8 @@ cd your-module && golangci-lint run
 
 ## Check the repository
 
-`git push` runs these checks through the hk `pre-push` hook, which runs the full gate, `hk check --all --profile ci` (the default profile; `--profile '!ci'` skips the slow checks). The checks need Go 1.27, golangci-lint,
-hk, uv, rumdl, Python 3.11 or later, and network access, because check-examples.py runs go get.
+There is no automatic gate. The scripts in `scripts/` need Go 1.27, golangci-lint,
+uv, rumdl, Python 3.11 or later, and network access, because check-examples.py runs go get.
 
 ```bash
 for d in skills/*/; do uvx --from skills-ref==0.1.1 agentskills validate "$d"; done  # front matter

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks that every linter enabled in skills/go-review/assets/golangci.yml reports a violation in
-# scripts/lint-fixture (schema verification runs natively via hk step `golangci_config_verify`).
+# scripts/lint-fixture.
 set -eu
 
 root=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)

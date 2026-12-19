@@ -28,7 +28,7 @@ govulncheck ./...       # when dependencies or security-relevant code changed
 
 - Pin CLI tools ([golangci-lint](https://golangci-lint.run/docs/welcome/install/) 2.15 or later,
   `govulncheck`, `gopls`) in the repository's tool manifest, never unpinned `@latest`
-  installs. For Git hooks and checks, prefer `hk` (`hk install`) with the checks in `hk.pkl`.
+  installs.
   If a tool is missing, say which one and skip it.
 - Fix a finding rather than silencing it. Except for the `errcheck` cases in §6, get prior approval before suppressing a line, and name the linter and reason: `//nolint:gosec // G404: jitter, not a secret`.
 - Let `go fix ./...` do modernization instead of editing by hand.
