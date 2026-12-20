@@ -32,7 +32,7 @@ Install the skills with the [`skills`](https://github.com/vercel-labs/skills) in
 and add `-g` to install them for your user account instead of the current project.
 
 ```bash
-npx skills add https://git.cafe/dynd/BeautifulGo.git
+npx skills add https://github.com/bjoernaagaard/beautifulgo.git
 ```
 
 To install by hand, copy or link the three folders under `skills/` into the folder where
@@ -60,7 +60,8 @@ cd your-module && golangci-lint run
 
 ## Check the repository
 
-There is no automatic gate. The scripts in `scripts/` need Go 1.27, golangci-lint,
+GitHub Actions runs the repository checks in `.github/workflows/check.yml` on push to
+`main` and pull requests. Locally, the scripts in `scripts/` need Go 1.27, golangci-lint,
 uv, rumdl, Python 3.11 or later, and network access, because check-examples.py runs go get.
 
 ```bash

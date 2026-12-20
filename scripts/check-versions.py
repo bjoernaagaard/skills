@@ -31,6 +31,8 @@ PINS = [
     ("README.md", r"golangci-lint (\d+\.\d+) or later \|", "lint_minor"),
     ("README.md", r"need Go (\d+\.\d+)", "go_minor"),
     ("skills/go-best-practices/SKILL.md", r"golangci-lint\]\([^)]*\) (\d+\.\d+) or later", "lint_minor"),
+    (".github/workflows/check.yml", r'go-version: "(\d+\.\d+)"', "go_minor"),
+    (".github/workflows/check.yml", r"version: v(\d+\.\d+\.\d+)", "lint"),
     ("scripts/check-examples.py", r"go (\d+\.\d+)\\n", "go_minor"),
     ("scripts/lint-fixture/go.mod", r"(?m)^go (\d+\.\d+)$", "go_minor"),
 ]
