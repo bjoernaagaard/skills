@@ -1,6 +1,6 @@
 # Delegate a worker
 
-Pick the mechanism in [SKILL.md](../SKILL.md) "Choose what continues"; this file sets each worker's tier, effort and capacity, and how to accept its work.
+Pick the mechanism in [SKILL.md](../SKILL.md) "Choose what continues" (and [phases.md](phases.md) for multi-phase runs); this file sets each worker's tier, effort and capacity, and how to accept its work.
 
 ## Tier and effort
 
@@ -10,7 +10,7 @@ Pick the mechanism in [SKILL.md](../SKILL.md) "Choose what continues"; this file
 
 ## Shared-pool limits
 
-When several subscriptions qualify, read their limits once per batch before dispatch unless a fresh observation for this account and window is supplied. Use a registered limits operation first; a T3 Usage screen or model catalog supplies no agent-readable balance. Never inspect credentials or private histories, start inference to probe limits, redeem credits or enable overages.
+When several subscriptions qualify, read their limits once per batch before dispatch unless a fresh observation for this account and window is supplied. Check `t3 usage limits` (cached server-side balances; never consumes resets) or another registered limits operation first; a T3 Usage screen or model catalog supplies no agent-readable balance. Never inspect credentials or private histories, start inference to probe limits, redeem credits or enable overages.
 
 - `agy usage --json` reports remaining percentages by model group and window. It needs the CLI's own sign-in (`Please sign in` otherwise); T3's Antigravity login does not count. The same Google login on another machine can appear twice.
 - `muse usage --json` reports the subscription allowance. `"reason":"api_key"` means it cannot read the allowance for an API-key sign-in, which a subscription may still back, so the pool is unknown.
@@ -24,13 +24,13 @@ When several subscriptions qualify, read their limits once per batch before disp
 } | timeout 6 codex app-server 2>/dev/null | jq -ce 'select(.id==2) | .result.rateLimitsByLimitId | map_values({primary,secondary})'
 ```
 
-Count a shared pool once across models and machines. Compare ability to finish, competing demand through acceptance and time to reset, never raw percentages across pools. Favor expiring surplus, reserve scarce reasoning and stagger competing jobs. Missing, stale or conflicting data stays unknown and grants no preference or spending permission.
+Count a shared pool once across models and machines. Compare ability to finish, competing demand through acceptance and time to reset, never raw percentages across pools. Missing, stale or conflicting data stays unknown and grants no preference or spending permission.
 
 ## Brief and accept
 
 Give the goal, inputs, constraints, writable vs. read-only paths (stop and report if a shared contract must change), artifact and acceptance check. Cap concurrent writers to review capacity (typically 2–3) and serialize shared commits.
 
-For coordinated grouped threads (`notifyOnCompletion: true`), ask for changed files, behavior changed, revision, check results on that commit, open questions and any checks commit; read that commit's full diff for new exclusions and rerun its checks on the revision. For autonomous threads, confirm scope, shared artifacts and ownership without report-back loops. A branch's passing checks go stale once another change lands: rerun combined-tree checks before advancing the target branch. Accept complete, current evidence without repeating the search; recheck only gaps, contradictions or stale results.
+For coordinated grouped threads (`notifyOnCompletion: true`), ask for changed files, behavior changed, revision, check results on that commit, open questions and any checks commit. Accept evidence that names the revision and its check results; read a checks commit's full diff for new exclusions, and rerun checks only when evidence is missing, stale or contradictory. For autonomous threads, confirm scope, shared artifacts and ownership without report-back loops. A branch's passing checks go stale once another change lands: rerun combined-tree checks before advancing the target branch.
 
 ## Review independence
 
