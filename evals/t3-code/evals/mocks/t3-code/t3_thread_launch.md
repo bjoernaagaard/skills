@@ -1,0 +1,1 @@
+{"threadId": "44444444-4444-4444-8444-000000000021", "title": "{{input.title}}", "runId": "run-21", "status": "starting", "link": "[Launched thread](t3-thread://v2/environment-desktop/44444444-4444-4444-8444-000000000021)"}
