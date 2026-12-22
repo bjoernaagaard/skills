@@ -1,0 +1,15 @@
+[global]
+enable = [
+  "MD009",
+  "MD010",
+  "MD012",
+  "MD031",
+  "MD040",
+  "MD042",
+  "MD047",
+  "MD051",
+  "MD056",
+  "MD057",
+  "MD071",
+]
+respect-gitignore = true
