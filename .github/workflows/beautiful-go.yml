@@ -1,0 +1,74 @@
+name: Beautiful Go
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - beautiful-go/**
+      - .github/workflows/beautiful-go.yml
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: beautiful-go
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+          cache-dependency-path: beautiful-go/scripts/lint-fixture/go.sum
+      - uses: golangci/golangci-lint-action@v10.0.0
+        with:
+          version: v2.15.0
+          install-only: true
+      - name: Versions agree with versions.toml
+        run: python3 scripts/check-versions.py
+      - name: Validate skills
+        run: |
+          for d in skills/*/; do
+            uvx --from skills-ref==0.1.1 agentskills validate "$d"
+          done
+      - name: Lint Markdown
+        run: uvx rumdl check .
+      - name: Verify golangci-lint config
+        run: golangci-lint config verify --config skills/go-review/assets/golangci.yml
+      - name: Check bespoke script headers
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          excluded = {"check-examples.py", "check-lints.sh", "check-rules.py", "rule-ids.txt"}
+          pat = re.compile(r"^(?:#|//) Gap: .+\n(?:#|//) Upstream: https?://\S+", re.MULTILINE)
+          missing = []
+          for p in sorted(pathlib.Path("scripts").rglob("*")):
+            if not p.is_file() or "lint-fixture" in p.parts or p.name in excluded:
+              continue
+            if not pat.search(p.read_text(encoding="utf-8")):
+              missing.append(str(p))
+          if missing:
+            sys.exit("Missing Gap/Upstream header: " + ", ".join(missing))
+          PY
+      - name: Go examples type-check
+        run: python3 scripts/check-examples.py
+      - name: Every enabled linter reports its fixture violation
+        run: sh scripts/check-lints.sh
+      - name: Rule table matches the tools
+        run: python3 scripts/check-rules.py
+      - name: Eval harness prepares its folders
+        run: python3 evals/grade.py --prepare "$(mktemp -d)"

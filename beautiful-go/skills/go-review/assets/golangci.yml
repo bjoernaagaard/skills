@@ -1,0 +1,142 @@
+# golangci-lint v2 configuration for the rules in skills/go-best-practices.
+# Copy it to the module root as .golangci.yml.
+# modernize covers Go 1.27's go fix suite (errors.AsType, interface{}, new(expr), wg.Go,
+# atomictypes, embedlit, slicesbackward, testingcontext, etc.). go fix and modernize leave
+# b.N loops and the t.Cleanup(cancel) form alone; the bloop analyzer in golang.org/x/tools
+# sits outside the default suite because it can change what a benchmark measures.
+# staticcheck ST1005 checks error strings; usetesting checks context.Background/TODO in tests.
+version: "2"
+
+linters:
+  default: none
+  enable:
+    # Bugs and leaks
+    - bodyclose
+    - errcheck
+    - forcetypeassert
+    - gocheckcompilerdirectives
+    - govet
+    - ineffassign
+    - makezero
+    - mirror
+    - nilerr
+    - nilnesserr
+    - nilnil
+    - rowserrcheck
+    - sqlclosecheck
+    - staticcheck
+    - unused
+    - wastedassign
+    # Errors
+    - errname
+    - errorlint
+    # Context and concurrency
+    - containedctx
+    - contextcheck
+    - fatcontext
+    - noctx
+    # API shape and style
+    - canonicalheader
+    - exhaustive
+    - gocritic
+    - iface
+    - predeclared
+    - recvcheck
+    - revive
+    - unconvert
+    - unparam
+    # Modern Go and the standard library
+    - exptostd
+    - modernize
+    - usestdlibvars
+    - usetesting
+    # Logging, tests, security, and suppressions
+    - gosec
+    - misspell
+    - nolintlint
+    - sloglint
+    - thelper
+    - tparallel
+
+  settings:
+    errcheck:
+      # No blanket exclude-functions: a write or Close through an interface can fail.
+      # Check Close after writes; suppress confirmed read-only closes (resp.Body.Close,
+      # read-only File.Close, os.Root.Close) or best-effort os.Remove with //nolint:errcheck
+      # and the reason.
+      check-blank: true # forcetypeassert reports unchecked type assertions
+    exhaustive:
+      default-signifies-exhaustive: true
+    govet:
+      enable-all: true
+      disable:
+        - fieldalignment # memory layout, not correctness
+        - shadow # flags `if err := f(); err != nil` when the outer err is used after it
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      rules:
+        - name: blank-imports
+        - name: context-as-argument
+        - name: context-keys-type
+        - name: dot-imports
+        - name: early-return
+        - name: error-naming
+        - name: error-return
+        - name: errorf
+        - name: exported
+        - name: flag-parameter
+        - name: increment-decrement
+        - name: indent-error-flow
+        - name: package-comments
+        - name: range
+        - name: receiver-naming
+        - name: redefines-builtin-id
+        - name: superfluous-else
+        - name: time-naming
+        - name: unexported-return
+        - name: unreachable-code
+        - name: unused-parameter
+        - name: var-declaration
+        - name: var-naming
+    sloglint:
+      attr-only: false
+      # When logging after a context is canceled (e.g. shutdown), pass context.WithoutCancel(ctx)
+      # or add a targeted //nolint:sloglint with the reason.
+      context: scope
+      key-naming-case: snake
+      no-mixed-args: true
+      static-msg: true
+    usetesting:
+      context-background: true
+      context-todo: true
+
+  exclusions:
+    # No presets: common-false-positives hides gosec G304, the check for paths from user input.
+    # For non-secret math/rand/v2 jitter, suppress G404 on that line with //nolint:gosec.
+    rules:
+      # revive's exported and flag-parameter rules are library rules; commands and private
+      # packages are application code. For an application whose domain packages sit at the
+      # module root rather than under internal/, widen this path regex to `\.go$`.
+      - path: (^|/)(cmd|internal)/|^main\.go$|/main\.go$
+        linters:
+          - revive
+        text: "^(exported|package-comments|flag-parameter):"
+      - path: _test\.go
+        linters:
+          - revive
+        text: "^(flag-parameter|unused-parameter):"
+      - path: _test\.go
+        linters:
+          - containedctx
+          - errcheck
+          - forcetypeassert
+          - gosec
+          - noctx
+          - unparam
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
