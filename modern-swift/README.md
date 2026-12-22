@@ -3,14 +3,14 @@
 # modern-swift
 
 modern-swift is a set of three agent skills for writing, reviewing, and porting Swift.
-The rules describe Swift 6.4 in the Swift 6 language mode. The repository also holds
+The rules describe Swift 6.4 in the Swift 6 language mode. This folder also holds
 lint settings for the rules a tool can check, and graded tasks that measure whether an
 agent follows each skill.
 
 ## Install
 
 ```bash
-npx skills add https://github.com/bjoernaagaard/modern-swift.git
+npx skills add https://github.com/bjoernaagaard/skills.git --skill 'swift-*'
 ```
 
 ## The skills
@@ -144,10 +144,10 @@ swift format lint --recursive check
 
 ## Checks
 
-GitHub Actions (`.github/workflows/check.yml`) checks relative links on `ubuntu-latest`
-and runs `.github/check-swift.sh` on `xcode-27` on every push to `main` and pull request.
-`.github/check-swift.sh` runs the lint checks above, builds the examples, and compiles
-every Swift block in the skills; running it locally needs Xcode on macOS.
+GitHub Actions (`.github/workflows/modern-swift.yml`) checks relative links on `ubuntu-latest`
+and runs `scripts/check-swift.sh` on `xcode-27` when a push to `main` or a pull request
+changes this folder. The script runs the lint checks above, builds the examples, and compiles
+every Swift block in the skills; running it locally from this folder needs Xcode on macOS.
 
 ## Evals
 
@@ -174,7 +174,7 @@ skills/<skill>/evals/<case>/
 | `swift-port` | `port-python-task-graph` | port a Python module and its 12 tests |
 | `swift-port` | `port-typescript-cart-pricing` | port a TypeScript module and its 26 tests |
 
-The repository has no script that runs the evals. Use a runner that reads the
+This folder has no script that runs the evals. Use a runner that reads the
 BeautifulRust format.
 
 ## Sources
@@ -187,4 +187,4 @@ the evals follows BeautifulRust.
 
 ## License
 
-The repository is under the MIT license, which is in `LICENSE`.
+The skills are under the MIT license, which is in [`LICENSE`](../LICENSE).

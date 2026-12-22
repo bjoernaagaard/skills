@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # Gap: checks versions.toml pins against prose/configs, flags stray Go/golangci-lint versions, and polls upstream doc commits; no native tool enforces prose pins plus commit-digest drift.
 # Upstream: https://github.com/renovatebot/renovate
-"""Check that every version in the repository agrees with versions.toml.
+"""Check that every version in this folder agrees with versions.toml.
 
-Without arguments it needs no network. It checks each pin below, then scans every file in
-the repository whose name ends in .md, .yml, .yaml, .py, .sh, .json, .toml, .txt, .go or
-.mod, except versions.toml and anything under .git, for a version outside the pins. Other
-files, such as go.sum, are not scanned. A Go patch
-version is written 1.N.P or go1.N.P. A golangci-lint version is 2.N.P or v2.N.P anywhere,
-or 2.N on a line that names golangci-lint. Only the matched span of a pin is exempt, so a
-second version on a pinned line still fails.
+Without arguments it needs no network. It checks each pin below, then scans the workflow
+and every file in this folder whose name ends in .md, .yml, .yaml, .py, .sh, .json, .toml,
+.txt, .go or .mod, except versions.toml and anything under .git, for a version outside the
+pins. Other files, such as go.sum, are not scanned. A Go patch version is written 1.N.P or
+go1.N.P. A golangci-lint version is 2.N.P or v2.N.P anywhere, or 2.N on a line that names
+golangci-lint. Only the matched span of a pin is exempt, so a second version on a pinned
+line still fails.
 
 With --upstream it also asks go.dev and GitHub what has moved since the record was
 written, prints one line per moved item, and exits 1.
@@ -23,6 +23,7 @@ import urllib.request
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
+WORKFLOW = "../.github/workflows/beautiful-go.yml"
 
 # (file, regular expression with one group, record value the group must equal)
 PINS = [
@@ -31,8 +32,8 @@ PINS = [
     ("README.md", r"golangci-lint (\d+\.\d+) or later \|", "lint_minor"),
     ("README.md", r"need Go (\d+\.\d+)", "go_minor"),
     ("skills/go-best-practices/SKILL.md", r"golangci-lint\]\([^)]*\) (\d+\.\d+) or later", "lint_minor"),
-    (".github/workflows/check.yml", r'go-version: "(\d+\.\d+)"', "go_minor"),
-    (".github/workflows/check.yml", r"version: v(\d+\.\d+\.\d+)", "lint"),
+    (WORKFLOW, r'go-version: "(\d+\.\d+)"', "go_minor"),
+    (WORKFLOW, r"version: v(\d+\.\d+\.\d+)", "lint"),
     ("scripts/check-examples.py", r"go (\d+\.\d+)\\n", "go_minor"),
     ("scripts/lint-fixture/go.mod", r"(?m)^go (\d+\.\d+)$", "go_minor"),
 ]
@@ -158,9 +159,8 @@ def check_offline(record):
         found, spans = check_pin(name, text, pattern, values[key])
         errors += found
         pinned.setdefault(name, []).extend(spans)
-    for path in scanned_files():
-        name = str(path.relative_to(root))
-        errors += stray_versions(name, path.read_text(), pinned.get(name, []))
+    for name in [WORKFLOW, *(str(path.relative_to(root)) for path in scanned_files())]:
+        errors += stray_versions(name, (root / name).read_text(), pinned.get(name, []))
     existing = set()
     for path in root.glob("skills/*/references/*.md"):
         if path.name not in NOT_DIGESTS:

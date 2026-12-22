@@ -1,9 +1,13 @@
-name: check
+name: Beautiful Go
 
 on:
   push:
     branches: [main]
+    paths: &paths
+      - beautiful-go/**
+      - .github/workflows/beautiful-go.yml
   pull_request:
+    paths: *paths
   workflow_dispatch:
 
 permissions:
@@ -12,6 +16,10 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: beautiful-go
 
 jobs:
   check:
@@ -25,7 +33,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: "1.27"
-          cache-dependency-path: scripts/lint-fixture/go.sum
+          cache-dependency-path: beautiful-go/scripts/lint-fixture/go.sum
       - uses: golangci/golangci-lint-action@v10.0.0
         with:
           version: v2.15.0

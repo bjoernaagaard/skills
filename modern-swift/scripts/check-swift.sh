@@ -31,7 +31,7 @@ test "$failed" -eq 0
 mkdir -p "$BLOCKS"
 for doc in $(git ls-files 'skills/*.md' ':!:skills/*/evals/*'); do
   awk -v prefix="$BLOCKS/$(echo "$doc" | tr / _)" \
-    -v package=".github/examples/$(basename "$doc" .md)" '
+    -v package="examples/$(basename "$doc" .md)" '
     /^```swift/ { n++; on = 1; block = ""; next }
     /^```/ && on {
       on = 0
@@ -63,7 +63,7 @@ for doc in $(git ls-files 'skills/*.md' ':!:skills/*/evals/*' ':!:skills/*/asset
 done
 
 # Build the package examples
-for package in .github/examples/*/; do
+for package in examples/*/; do
   swift build --package-path "$package"
 done
 
@@ -98,4 +98,4 @@ test "$failed" -eq 0
 
 # Format lint every block with lints/.swift-format
 swift format lint --strict --configuration lints/.swift-format \
-  "$BLOCKS"/*.swift "$BLOCKS"/diffs/*.swift .github/examples/*/Sources/*/*.swift
+  "$BLOCKS"/*.swift "$BLOCKS"/diffs/*.swift examples/*/Sources/*/*.swift

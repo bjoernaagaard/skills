@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "bjoernaagaard-skills",
+  "description": "Portable Agent Skills, grouped by language.",
+  "owner": { "name": "Bjørn Aagaard" },
+  "plugins": [
+    {
+      "name": "beautiful-go",
+      "description": "Write, review, and port Go 1.27 code.",
+      "source": "./beautiful-go",
+      "strict": false,
+      "skills": ["./skills/go-best-practices", "./skills/go-port", "./skills/go-review"]
+    },
+    {
+      "name": "modern-swift",
+      "description": "Write, review, and port Swift 6.4 code.",
+      "source": "./modern-swift",
+      "strict": false,
+      "skills": ["./skills/swift-best-practices", "./skills/swift-port", "./skills/swift-review"]
+    }
+  ]
+}

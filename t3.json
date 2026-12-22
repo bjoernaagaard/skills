@@ -3,8 +3,23 @@
   "scripts": [
     {
       "name": "Validate skills",
-      "command": "printf '%s\\n' skills/*/ | xargs -n1 uvx --from skills-ref==0.1.1 agentskills validate",
+      "command": "printf '%s\\n' skills/*/ */skills/*/ | xargs -n1 uvx --from skills-ref==0.1.1 agentskills validate",
       "icon": "lint"
+    },
+    {
+      "name": "Check Go versions & markdown",
+      "command": "cd beautiful-go && python3 scripts/check-versions.py && uvx rumdl check .",
+      "icon": "lint"
+    },
+    {
+      "name": "Check Go examples",
+      "command": "cd beautiful-go && python3 scripts/check-examples.py",
+      "icon": "test"
+    },
+    {
+      "name": "Check Swift examples (macOS)",
+      "command": "cd modern-swift && bash scripts/check-swift.sh",
+      "icon": "test"
     }
   ]
 }
