@@ -1,0 +1,1 @@
+{"state": "proposed", "environmentId": "environment-laptop", "label": "MacBook Pro", "message": "The user was asked to confirm the move to MacBook Pro in a card. End your turn: the thread moves if they accept and stays here if they decline. Do not ask again."}

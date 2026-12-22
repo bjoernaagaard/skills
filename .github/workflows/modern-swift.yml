@@ -3,11 +3,7 @@ name: Modern Swift
 on:
   push:
     branches: [main]
-    paths: &paths
-      - modern-swift/**
-      - .github/workflows/modern-swift.yml
   pull_request:
-    paths: *paths
   workflow_dispatch:
 
 permissions:

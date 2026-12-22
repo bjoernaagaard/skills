@@ -1,0 +1,1 @@
+{"environmentId": "environment-desktop", "links": [{"environmentId": "environment-laptop", "label": "MacBook Pro", "status": "reachable", "access": "full-access", "lastError": null}], "notListed": "Not listed: not linked yet. Call t3_environment_link with a hint from the user's words."}

@@ -60,8 +60,8 @@ cd your-module && golangci-lint run
 
 ## Check the skills
 
-GitHub Actions runs these checks in `.github/workflows/beautiful-go.yml` when a push to
-`main` or a pull request changes this folder. To run them locally, start in this folder.
+GitHub Actions runs these checks in `.github/workflows/beautiful-go.yml` on every push to
+`main` and pull request. To run them locally, start in this folder.
 The scripts in `scripts/` need Go 1.27, golangci-lint, uv, rumdl, Python 3.11 or later, and
 network access, because check-examples.py runs go get.
 
