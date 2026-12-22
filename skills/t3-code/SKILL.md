@@ -1,6 +1,6 @@
 ---
 name: t3-code
-description: Choose T3 Code tools and per-phase execution modes for single sessions, subagents and delegates (tier, effort, capacity), grouped worktree threads, durable t3-workflows, projects, t3.json, thread handoffs, linked machines, host setup, background work, cancellation, usage-limit resume, and scheduled prompts. Use when planning multi-phase execution modes or orchestrating T3 Code runs. Not for routine single-file coding, root-cause debugging (root-cause), option trees (issue-tree), or dependency audits (adopt-native).
+description: Choose T3 Code tools and per-phase execution modes for single sessions, subagents and delegates (tier, effort, capacity), grouped worktree threads, durable t3-workflows, projects, t3.json, thread handoffs, linked machines, host setup, pull request landing (open, watch, auto-merge), background work, cancellation, usage-limit resume, and scheduled prompts. Use when planning multi-phase execution modes or orchestrating T3 Code runs. Not for routine single-file coding, root-cause debugging (root-cause), option trees (issue-tree), or dependency audits (adopt-native).
 ---
 
 # T3 Code decisions
@@ -32,12 +32,22 @@ For multi-phase work that mixes coupled edits, parallel slices, or durable stage
 - **This conversation** → steer now or queue later; message a read-only native child's parent; transfer context to fork or `merge_back` (transfers conversation context only, never Git branches). Check worktree status before `t3_worktree_handoff`.
 - **Another machine** → check tracked repositories too, report blocking edits untouched, use the destination project ID if specified, and call `t3_thread_handoff`. For any move to a new thread or machine, pass remaining work yourself via `t3_thread_launch` (a `t3-context` link to this thread in `message`) or `t3_thread_handoff` (`continuationPrompt`), never a handoff for the user to paste, and end the turn.
 - **A thread stopped by a usage limit** → T3's own settings: **Resume after usage limits** (`autoResumeLimitedThreads`, server-wide) or `snoozeLimitedThreads`, or that thread's **Resume at reset**/**Snooze until reset**; `fallbackModelSelection` only sets the model for new threads that name none. A bare 429 is a throttle, not exhaustion.
-- **Link or debug a machine** → check `t3_environment_links`; on the host read `t3 status --json` and `~/.t3/userdata/logs/boot-service.log` (`max 3 tunnels` means T3 Connect is full: link its Tailscale HTTPS address). Never guess a `url` or paste pairing codes.
+- **Link or debug a machine** → check `t3_environment_links`; on the host read `t3 status --json` and `~/.t3/userdata/logs/boot-service.log` (`tunnel limit reached` means T3 Connect is full: link its Tailscale HTTPS address). Never guess a `url` or paste pairing codes.
+
+## Land a pull request
+
+- **Open:** `pull_request_create` opens from the thread's own project repository, and `head` picks a branch there, not another repository. For a tracked repository, run `gh pr create` in its checkout, then `link_pull_request`.
+- **Read before you wait:** a PR with no checks can still be `mergeable` with no failures, so neither shows that CI ran. Compare the checks in `pull_request_read` with the workflows this change should trigger.
+- **Watch:** `watch_pull_request` with `until: "merged"` when you will merge. A result without `checksState` means no check has registered or the read failed. T3 reports missing checks only after 15 minutes. When no check is required, it wakes once all checks pass.
+- **Merge without a wake:** `pull_request_merge` with `auto: true` needs required checks on the base branch and auto-merge enabled in the repository.
+- **Unattended or across restarts:** a `t3-workflows` run with `pullRequests.wait`, which returns `none` when no checks report, then `pullRequests.act`.
+
+Only the parent thread can watch a PR.
 
 ## Follow through
 
 To verify a move, read the source activity card (an accepted move can fail), find the destination thread by project and title, read it via its returned ID (which can change), and check continuation against earlier context before claiming success or retrying.
 
-Keep the starting handle, and keep shell commands focused instead of batching repos in one script. Use `t3_background_wait` only for awaited shells/monitors (never dev servers or subagents); flag user-blocked waits (`needsUserAction`) and clear a held daemon (`waiting: false`) instead of stopping it. For a T3 delegate follow `next` without polling and cancel with `task_cancel` using its task ID. For launched threads, cite each `link` verbatim, follow via `t3_thread_wait`/`t3_thread_read`, stop a running turn with `t3_thread_interrupt`, and pin, snooze, settle or archive with `t3_thread_organize`. A PR watch belongs to the parent.
+Keep the starting handle, and keep shell commands focused instead of batching repos in one script. Use `t3_background_wait` only for awaited shells/monitors (never dev servers or subagents); flag user-blocked waits (`needsUserAction`) and clear a held daemon (`waiting: false`) instead of stopping it. For a T3 delegate follow `next` without polling and cancel with `task_cancel` using its task ID. For launched threads, cite each `link` verbatim, follow via `t3_thread_wait`/`t3_thread_read`, stop a running turn with `t3_thread_interrupt`, and pin, snooze, settle or archive with `t3_thread_organize`.
 
 Check the result before claiming completion or retrying an uncertain send. Use `t3_submit_output` only for an explicit turn schema.

@@ -10,19 +10,9 @@ Pick the mechanism in [SKILL.md](../SKILL.md) "Choose what continues" (and [phas
 
 ## Shared-pool limits
 
-When several subscriptions qualify, read their limits once per batch before dispatch unless a fresh observation for this account and window is supplied. Check `t3 usage limits` (cached server-side balances; never consumes resets) or another registered limits operation first; a T3 Usage screen or model catalog supplies no agent-readable balance. Never inspect credentials or private histories, start inference to probe limits, redeem credits or enable overages.
+When several subscriptions qualify, read their limits once per batch before dispatch unless a fresh observation for this account and window is supplied. Use `t3 usage limits`: cached used percentages and reset times per account and window for the providers T3 is signed in to, such as Codex, Claude, Antigravity and Cursor. It never consumes resets. A model catalog supplies no balance. Never inspect credentials or private histories, start inference to probe limits, redeem credits or enable overages.
 
-- `agy usage --json` reports remaining percentages by model group and window. It needs the CLI's own sign-in (`Please sign in` otherwise); T3's Antigravity login does not count. The same Google login on another machine can appear twice.
-- `muse usage --json` reports the subscription allowance. `"reason":"api_key"` means it cannot read the allowance for an API-key sign-in, which a subscription may still back, so the pool is unknown.
-- ChatGPT: [Codex App Server](https://learn.chatgpt.com/docs/app-server) `account/rateLimits/read` gives used percentages and resets per limit:
-
-```sh
-{
-  printf '%s\n' '{"method":"initialize","id":1,"params":{"clientInfo":{"name":"quota_check","version":"1"}}}' \
-    '{"method":"initialized","params":{}}' '{"method":"account/rateLimits/read","id":2}'
-  sleep 3
-} | timeout 6 codex app-server 2>/dev/null | jq -ce 'select(.id==2) | .result.rateLimitsByLimitId | map_values({primary,secondary})'
-```
+- `muse usage --json` reports the Muse allowance. T3 lists it only after Muse has run in a thread since the last server restart. A null `allowance` means the pool is unknown.
 
 Count a shared pool once across models and machines. Compare ability to finish, competing demand through acceptance and time to reset, never raw percentages across pools. Missing, stale or conflicting data stays unknown and grants no preference or spending permission.
 
