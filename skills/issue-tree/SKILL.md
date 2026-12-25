@@ -5,60 +5,63 @@ description: Break down a problem in chat before work starts, such as the risks 
 
 # Issue trees
 
-An issue tree breaks one open question, multi-part goal, or option space into
-mutually exclusive, collectively exhaustive branches. Use it to **surface
-potential issues, unknowns, and needed clarifications proactively** before work
-starts, and to create a **numbered accountability checklist** so no branch is
-silently skipped during execution. Prose that jumps to a few likely answers
-hides blind spots, which is why the tree comes first and the prose stays short.
-
-Skip the in-chat checklist for multi-session roadmaps that belong on an issue tracker.
+The tree shows the reader what was considered, so they can spot what is missing
+and answer by number. Give the tree first and keep prose around it short.
 
 ## Build the tree
 
-1. **Root.** Write one clear question or goal, state what is in scope, and name the domain terms behind a rough request in plain words.
+1. **Root.** Write one question or goal and what is in scope. Put the terms
+   behind a rough request in plain words.
 2. **Split basis.** Before the branches, name in one line the rule that divides
-   them, such as the stages of a workflow, the components of a system, the
-   factors in a formula, or the independent workstreams of a goal. The reader
-   can spot missing branches only when they see the split rule.
-3. **Evidence and risk tags.** Mark each leaf as `fact`, `inferred`, or
-   `unknown`, and flag leaves that need a user clarification or carry a blocker
-   risk. In a repository, `fact` means something you directly read or ran.
-4. **Audit.** Right after the tree, name at least one **Gap** you checked for
-   and one **Overlap** you checked for, plus any **Link** where branches affect
-   each other.
-5. **Accountability and scannability.** When executing from an issue tree, treat the numbered
-   leaves (`[1.1]`, `[1.2]`) as the live checklist: report status against each
-   leaf and never drop a branch without stating why. Keep embedded planning trees
-   scannable: group finer leaves under their branch instead of listing them all.
+   them, such as the stages of a workflow, the components of a system, or the
+   factors in a formula. The reader can spot missing branches only when they
+   see the split rule.
+3. **Leaves.** Tag each one `fact`, `inferred`, `unknown` or `ruled out`, and
+   mark those that block the work or need the user's answer. `fact` means you
+   read or ran the evidence. In a "why" tree, a change that happened can be a
+   fact while its effect is still inferred, so tag the two separately.
+4. **Audit.** Name one **Gap** and one **Overlap** you checked for, and any
+   **Link** where branches affect each other. Say so when a check found
+   nothing. A gap you find becomes a leaf.
+5. **Next.** End with the check that could rule out the most, or with the
+   decision the user has to make and your pick, so that "yes" is enough.
+
+Group finer points under their branch when the tree gets too long to scan.
 
 ## Show the tree
 
-Give the tree as a fenced text block with numbered branches, then the audit,
-then the next check or decision. Put the reasoning in the leaves and leave out
-paragraphs that repeat them. This example shows the shape, with made-up
-content:
+Use a fenced text block. This example shows the shape, with made-up content:
 
 ```text
 Root (why): Why did weekly signups fall 18% after the pricing page redesign?
-Split basis: signups = visitors × share who start the form × share who finish it
+Scope: web signups, the two weeks before and after the release
+Split basis: the count is wrong, or a factor fell
+             (signups = visitors × share who start the form × share who finish it)
 
-|-- [1] Fewer visitors reached the page
-|   |-- [1.1] A paid campaign ended the same week        (unknown — check ad spend)
-|   `-- [1.2] The redesign changed the address of the page (inferred)
-|-- [2] Fewer visitors start the form
-|   `-- [2.1] The button moved below the first screen     (fact)
-`-- [3] Fewer visitors finish the form
-    `-- [3.1] The new form asks for a card number         (fact — clarify if required)
+|-- [1] The count is wrong
+|   `-- [1.1] The redesign dropped the tracking tag       (unknown, check first)
+|-- [2] Fewer visitors reached the page
+|   `-- [2.1] A paid campaign ended the same week         (unknown, needs ad spend)
+|-- [3] Fewer visitors start the form
+|   `-- [3.1] The button moved below the first screen     (fact; effect inferred)
+`-- [4] Fewer visitors finish the form
+    `-- [4.1] The new form asks for a card number         (fact; effect inferred)
 
 Audit
-- Gap: tracking could have broken in the redesign, so the fall may not be real. Added as a check.
-- Overlap: none found between [2] and [3], because each visitor is counted at one step.
-- Link: [1.2] and [2.1] come from the same release, so one rollback tests both.
+- Gap: the formula assumes the count is right, so I added [1].
+- Overlap: none between [3] and [4], because each visitor is counted at one step.
+- Link: [3.1] and [4.1] shipped together, so a rollback cannot tell them apart.
 
-Next: compare visitors, form starts, and form finishes for the two weeks, and clarify [3.1].
+Next: compare signups in the database with the tracked count. If they match,
+compare visitors, form starts and form finishes to find the factor that fell.
 ```
 
-Keep the tree in the last message of the turn. When a later reply in the same
-turn replaces your answer, carry the tree into it, because the reader sees
-only the last message.
+## Use the tree afterwards
+
+- Keep each number on the same leaf in later replies, because the user refers
+  to leaves by number. Give new leaves new numbers.
+- When you carry out the work, report status against each leaf and say why if
+  you drop one.
+- Keep the tree in the last message of the turn. When a later reply in the same
+  turn replaces your answer, carry the tree into it, because the reader sees
+  only the last message.
