@@ -7,7 +7,7 @@ Portable Agent Skills for Antigravity, Claude Code, and Codex.
 | [adopt-native](skills/adopt-native/SKILL.md) | Audit a codebase, diff, or proposal for bespoke code and replace or gate it with direct native features or a maintained off-the-shelf tool. |
 | [issue-tree](skills/issue-tree/SKILL.md) | Break a problem into numbered MECE branches and check for gaps, overlaps, and blockers. |
 | [root-cause](skills/root-cause/SKILL.md) | Trace a failure or suspect fix to the broken invariant and owning layer before anyone edits. |
-| [t3-code](skills/t3-code/SKILL.md) | Configure and troubleshoot T3 Code: host service, data repair, usage limits, `t3.json`, durable workflows, thread moves and independent reviews. |
+| [t3-code](skills/t3-code/SKILL.md) | Configure and troubleshoot T3 Code: host service, database cleanup, managed policy, usage limits, `t3.json`, durable workflows, thread moves and independent reviews. |
 
 ## Groups
 
