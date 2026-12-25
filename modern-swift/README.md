@@ -144,10 +144,9 @@ swift format lint --recursive check
 
 ## Checks
 
-GitHub Actions (`.github/workflows/modern-swift.yml`) checks relative links on `ubuntu-latest`
-and runs `scripts/check-swift.sh` on `xcode-27` on every push to `main` and pull request.
-The script runs the lint checks above, builds the examples, and compiles
-every Swift block in the skills; running it locally from this folder needs Xcode on macOS.
+`.github/workflows/modern-swift.yml` is disabled (`workflow_dispatch` only). Locally from
+this folder, `scripts/check-swift.sh` runs the lint checks above, builds the examples, and
+compiles every Swift block in the skills; running it needs Xcode on macOS.
 
 ## Evals
 
