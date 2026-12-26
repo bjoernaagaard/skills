@@ -1,6 +1,6 @@
 # Technology adoption grade
 
-When evaluating a new technology, library, or major version against an existing repository, use existing evidence and grade the option. Defer building a proof of concept to authorized implementation. Grade it on six axes:
+When evaluating a new technology, library, or major version against an existing repository, verify its current stable release and official docs live, then grade the option. Defer building a proof of concept to authorized implementation. Grade it on six axes:
 
 | Axis | What to evaluate |
 | --- | --- |
