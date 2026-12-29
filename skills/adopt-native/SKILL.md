@@ -1,6 +1,6 @@
 ---
 name: adopt-native
-description: "Audit a codebase, diff, or proposal for bespoke code and replace or gate it with direct native features (declared dependencies, stdlib, platform, tool config) or a maintained off-the-shelf tool. Use when auditing dependency usage, replacing a custom helper, wrapper, script, or runner, or checking a diff or proposal before or after work (\"native-check this\", \"did you respect no bespoke?\", \"is this off the shelf?\"). Not for greenfield technology comparisons or deleting code with no replacement."
+description: "Audit a codebase, diff, or proposal for bespoke code; replace or gate it with native features (deps, stdlib, platform, tool config) or maintained tools. Use for dependency audits, replacing custom helpers, wrappers, scripts, or runners, or checking diffs/proposals before or after work (\"native-check this\", \"did you respect no bespoke?\", \"is this off the shelf?\"). Not for greenfield comparisons or pure deletion."
 ---
 
 # Adopt native

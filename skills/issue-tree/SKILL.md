@@ -1,6 +1,6 @@
 ---
 name: issue-tree
-description: Break down a problem in chat before work starts, such as the risks of a planned change and the open questions to settle first, why a metric changed, or which option to pick. Use a numbered MECE tree with gaps, overlaps and blockers. Not for multi-session tracker roadmaps or tracing a specific code/command failure (root-cause).
+description: Break down a problem in chat before work starts (change risks, open questions to settle first, why a metric changed, which option to pick) as a numbered MECE tree with gaps, overlaps, and blockers. Not for multi-session roadmaps or code/command failures (root-cause).
 ---
 
 # Issue trees
