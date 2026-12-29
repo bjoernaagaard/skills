@@ -1,6 +1,6 @@
 ---
 name: root-cause
-description: "Diagnose why something failed, broke, hung or keeps happening before anyone fixes it, even when the cause looks obvious. Traces a failed command, exit code, stalled or slow run, intermittent error or unexplained state to the broken invariant and the layer that owns it, and grades an existing or proposed fix, such as a rerun or retry, as structural or masking. Use for \"why did this fail?\", \"what broke?\", \"why does this keep happening?\", when an agent or thread is churning, looping or stuck because of a hook or rule, when an agent broke a rule or reran, ignored or patched over a problem, or when a fix rests on an unverified cause. Not for why a business or product metric changed or choosing between options (issue-tree), or a dependency audit (adopt-native)."
+description: "Diagnose failed commands, exit codes, hangs, slow/stalled runs, intermittent errors, or unexplained states before fixing, even when the cause looks obvious. Traces to the broken invariant and owning layer, and grades fixes (retries, reruns) as structural or masking. Use for \"why did this fail?\", \"what broke?\", \"why does this keep happening?\", agent loops/hook stalls, when an agent broke a rule or reran, ignored, or patched over a problem, or unverified fixes. Not for why a business or product metric changed or option choices (issue-tree), or dependency audits (adopt-native)."
 ---
 
 # Root cause
