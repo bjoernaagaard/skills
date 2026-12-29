@@ -5,7 +5,7 @@ description: Facts about T3 Code that its tools and session instructions leave o
 
 # T3 Code
 
-T3 already tells every session how to start, follow and stop delegates and threads, and how to handle pull requests. Follow those instructions. This skill holds only what they leave out.
+T3 already tells every session how to start, follow and stop delegates and threads, and how to handle pull requests. Follow those instructions, except where user-configured T3 session overrides explicitly supersede them. This skill holds only what they leave out.
 
 ## Look it up
 
