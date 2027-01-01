@@ -1,44 +1,28 @@
 ---
 name: root-cause
-description: "Diagnose failed commands, exit codes, hangs, slow/stalled runs, intermittent errors, or unexplained states before fixing, even when the cause looks obvious. Traces to the broken invariant and owning layer, and grades fixes (retries, reruns) as structural or masking. Use for \"why did this fail?\", \"what broke?\", \"why does this keep happening?\", agent loops/hook stalls, when an agent broke a rule or reran, ignored, or patched over a problem, or unverified fixes. Not for why a business or product metric changed or option choices (issue-tree), or dependency audits (adopt-native)."
+description: Diagnose unexpected command failures, exit codes, hangs, slow or intermittent runs, agent loops, hook stalls and unexplained state. Use when an agent broke a rule or a proposed fix, retry or rerun may have hidden the problem. For business metrics or choices use issue-tree; for dependency audits use adopt-native.
 ---
 
 # Root cause
 
-Find the mechanism behind a symptom before anyone changes code, and judge any fix already on the table against it. Leave the project and live systems unchanged unless the user asked to diagnose and fix together.
+Find what went wrong, which layer was responsible for preventing it and what would prevent it next time. When the user asks only for an explanation or assessment, leave the project and live systems unchanged. When the task includes a fix, diagnose first and carry the repair through verification.
 
-## Gather primary evidence
+## What does the evidence establish?
 
-Read the exact failing command, its exit code, stdout and stderr, logs, config, runtime state and the source lines involved. Reproduce it when repeating it is safe; when the command changes state, reproduce it in a scratch copy. Treat agent summaries, earlier guesses (your own included) and commit messages as leads to check. Quote what you observed, with secret values redacted.
+Trace the symptom back to the event that triggered it and the condition that should have held. Use the original command, output, exit status, logs, configuration, runtime state or source as evidence. Earlier explanations, including your own, are leads. Prefer evidence that distinguishes plausible causes.
 
-## Trace the chain
+Check what the command actually did before repeating it. A pipeline can exit successfully even when an earlier stage failed and the last stage received no input. Compare each stage's status and output with the work expected. Reproduce only where the effects are safe: a scratch copy can still reach live services.
 
-1. Walk upstream: `symptom -> trigger -> broken owning invariant -> owning layer`. The layer is code, config, dependency, environment, contract, agent controls or tool ownership.
-2. List the competing hypotheses and try to falsify each, cheapest check first, such as a grep, a version lookup, a config diff, or a safe rerun with one variable changed.
-3. Mark each link `Verified` (cited path, value or `rc`) or `Unverified`. When the evidence stops short of the invariant, report the gap and the next check that closes it as the result.
+Explain the mechanism and cite the observations that support it, redacting secrets. If the evidence runs out, say what remains uncertain and which observation would settle it. A successful rerun alone doesn't explain the failure.
 
-Two chains tend to stop one link early:
+## Where responsibility can be easy to miss
 
-- **An agent's own action.** "My process" or "my tool choice" is the trigger, not the root cause. Continue to what let the action through or hid its result: a permission, sandbox, hook, tool default, repository setting or missing signal. Editing instructions can guide an agent but cannot enforce anything, so do not grade it structural or offer it as the guard. Check in current docs or a safe trial that the control you propose really blocks the action, and name the routes, agents and hosts it leaves open. If no control can enforce it, say so.
-- **Repeated defects in bespoke tooling.** After two or more related defects in custom glue, hooks or a runner for a job that maintained tools already do, the owning layer is the choice to build it. Grade another local patch there as masking, and send the replacement to the `adopt-native` skill when it is installed.
+**Agent mistakes.** The agent's action explains the trigger. What allowed it or hid the result? Compare the user's original instruction with the tool call and its outcome. A clearer prompt can guide judgment, but only an enforceable control can guarantee a boundary. Verify a proposed control against current documentation or a safe trial, and say which routes, agents or hosts it leaves open. If no such control exists, say so.
 
-## Audit the fix
+**Recurring failures in custom tooling.** Repeated defects warrant checking whether the project should own that job. Would a maintained tool have prevented this failure under the same conditions? Use `adopt-native` when available to assess the alternative. The answer depends on the mechanism, not the number of defects.
 
-When a fix exists or is proposed, grade it against the chain:
+## Does the fix hold?
 
-- **Structural:** restores the invariant at its owning layer and deletes the glue it replaces.
-- **Downstream masking:** a retry, catch, fallback, longer timeout, default or special case that hides the symptom while the invariant stays broken. Name what is still broken and where it will resurface. A stopgap can be worth keeping, but it is still masking.
-- **Unrelated:** changes something off the chain.
+A structural fix restores the required condition where it belongs. A workaround hides the symptom while leaving that condition broken. Explain what could still fail, even if the workaround is worth keeping. A change outside the causal chain is unrelated.
 
-## Report
-
-Open with one sentence: the root cause and its owning layer. Then one table, with a row per independent cause:
-
-| Symptom | Confirmed mechanism | Owning layer | Existing-fix verdict | Structural fix | Regression guard |
-| --- | --- | --- | --- | --- | --- |
-
-- **Structural fix:** the smallest change at the owning layer, plus the glue it lets you delete.
-- **Regression guard:** the smallest deterministic check at the source (type, lint, static check, required check or test) that fails when the invariant breaks.
-- Keep cells short and `Unverified` links visible in the table. Put longer evidence below it.
-
-For a diagnosis-only request, end with a `Next:` line naming the structural fix for the user to approve. When the user asked for both, apply the fix and show the guard failing without it and passing with it.
+For diagnosis alone, recommend the smallest repair the evidence supports and a way to verify it. When fixing, remove any glue the repair supersedes and show the regression check failing before and passing after when safe and reproducible. Otherwise report what you could verify and what remains unproven.

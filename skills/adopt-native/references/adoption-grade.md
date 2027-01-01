@@ -1,14 +1,7 @@
-# Technology adoption grade
+# Choosing a dependency or major version
 
-When evaluating a new technology, library, or major version against an existing repository, use existing evidence and grade the option. Defer building a proof of concept to authorized implementation. Grade it on six axes:
+Recommend adoption, deferral or rejection and explain the tradeoff that decides it for this repository. Compare the candidate with what the project maintains today, including any integration code it would still need.
 
-| Axis | What to evaluate |
-| --- | --- |
-| API surface | Nuance or ambiguity in the API (fewer choices and clearer defaults score higher for agents). |
-| Type safety | How well static types catch misuse at compile time. |
-| Verifiability | How easily real behavior can be proven end to end without mocks. |
-| Complexity | How much cognitive and cyclomatic complexity it adds or removes. |
-| Documentation | How clear, accurate, and up to date the official docs are. |
-| Deployment impact | Build, runtime, infrastructure, or operational changes required. |
+Consider how easily callers can misuse the API, what the types catch, whether the documentation matches the release and how to verify real behavior without mocks. Weigh the complexity removed against new build, deployment and operational requirements.
 
-Open the recommendation with BLUF (`adopt`, `defer`, or `reject`) and the decisive tradeoff.
+Use the evidence available for an audit. If the decision turns on an untested assumption, say what a trial would settle and leave the trial for authorized implementation.

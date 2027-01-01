@@ -1,67 +1,16 @@
 ---
 name: issue-tree
-description: Break down a problem in chat before work starts (change risks, open questions to settle first, why a metric changed, which option to pick) as a numbered MECE tree with gaps, overlaps, and blockers. Not for multi-session roadmaps or code/command failures (root-cause).
+description: Break down a problem in chat before work starts (change risks, open questions, why a metric changed, which option to pick) as a numbered MECE tree. Not for multi-session roadmaps or code and command failures (root-cause).
 ---
 
 # Issue trees
 
-The tree shows the reader what was considered, so they can spot what is missing
-and answer by number. Give the tree first and keep prose around it short.
+Give the tree first so the reader can spot omissions and answer by number. State the question, its scope and what divides the branches. Choose a split that covers the question without counting the same thing twice. Where several factors can change together, distinguish their contributions rather than treating them as competing explanations.
 
-## Build the tree
+Number the branches and leaves hierarchically so the reader can refer back to them. When evidence changes, update the status of the original item. Retire its number if you drop it. Give new items fresh numbers.
 
-1. **Root.** Write one question or goal and what is in scope. Put the terms
-   behind a rough request in plain words.
-2. **Split basis.** Before the branches, name in one line the rule that divides
-   them, such as the stages of a workflow, the components of a system, or the
-   factors in a formula. The reader can spot missing branches only when they
-   see the split rule.
-3. **Leaves.** Tag each one `fact`, `inferred`, `unknown` or `ruled out`, and
-   mark those that block the work or need the user's answer. `fact` means you
-   read or ran the evidence. In a "why" tree, a change that happened can be a
-   fact while its effect is still inferred, so tag the two separately.
-4. **Audit.** Name one **Gap** and one **Overlap** you checked for, and any
-   **Link** where branches affect each other. Say so when a check found
-   nothing. A gap you find becomes a leaf.
-5. **Next.** End with the check that could rule out the most, or with the
-   decision the user has to make and your pick, so that "yes" is enough.
+For a change in a metric, distinguish a change in what happened from a change in how it was counted. A release date can be verified while its effect remains a hypothesis. Make clear what you verified, inferred, ruled out or still don't know. Flag blockers and decisions only the user can make.
 
-Group finer points under their branch when the tree gets too long to scan.
+Check for gaps, overlaps and dependencies. Add missing branches to the tree and explain interactions that affect the decision or what a test can prove. End with the check that would rule out the most, or the decision the reader faces and your recommendation.
 
-## Show the tree
-
-Use a fenced text block. This example shows the shape, with made-up content:
-
-```text
-Root (why): Why did weekly signups fall 18% after the pricing page redesign?
-Scope: web signups, the two weeks before and after the release
-Split basis: the count is wrong, or a factor fell
-             (signups = visitors × share who start the form × share who finish it)
-
-|-- [1] The count is wrong
-|   `-- [1.1] The redesign dropped the tracking tag       (unknown, check first)
-|-- [2] Fewer visitors reached the page
-|   `-- [2.1] A paid campaign ended the same week         (unknown, needs ad spend)
-|-- [3] Fewer visitors start the form
-|   `-- [3.1] The button moved below the first screen     (fact; effect inferred)
-`-- [4] Fewer visitors finish the form
-    `-- [4.1] The new form asks for a card number         (fact; effect inferred)
-
-Audit
-- Gap: the formula assumes the count is right, so I added [1].
-- Overlap: none between [3] and [4], because each visitor is counted at one step.
-- Link: [3.1] and [4.1] shipped together, so a rollback cannot tell them apart.
-
-Next: compare signups in the database with the tracked count. If they match,
-compare visitors, form starts and form finishes to find the factor that fell.
-```
-
-## Use the tree afterwards
-
-- Keep each number on the same leaf in later replies, because the user refers
-  to leaves by number. Give new leaves new numbers.
-- When you carry out the work, report status against each leaf and say why if
-  you drop one.
-- Keep the tree in the last message of the turn. When a later reply in the same
-  turn replaces your answer, carry the tree into it, because the reader sees
-  only the last message.
+When carrying out the work, report progress by number and explain any dropped item. If another message replaces the answer in the same turn, include the current tree there because the reader may see only that message.
