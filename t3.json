@@ -3,7 +3,7 @@
   "scripts": [
     {
       "name": "Validate skills",
-      "command": "printf '%s\\n' skills/*/ */skills/*/ | xargs -n1 uvx --from skills-ref==0.1.1 agentskills validate",
+      "command": "printf '%s\\n' skills/*/ | xargs -n1 uvx --from skills-ref==0.1.1 agentskills validate",
       "icon": "lint"
     },
     {
