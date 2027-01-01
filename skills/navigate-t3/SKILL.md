@@ -11,7 +11,9 @@ Follow T3's session instructions for operating the tools, subject to the user's 
 
 Start a fresh reviewer with `delegate_task`. Prefer a different model family from the author's to reduce shared blind spots. One provider can host several families.
 
-The reviewer receives only `task`, without the parent conversation. Give it pointers to the original user thread and the work. If the patch is in the user's message, the thread ID locates both. For uncommitted edits, point to the shared checkout because a separate worktree starts from a commit. Let the reviewer draw its own conclusions: keep the author's summary, suspected bugs and suggested verdict out of the brief. Judge the result against the user's own words.
+The reviewer receives only `task`, without the parent conversation. Point to the original user thread and the work. If the patch is in the user's message, the thread ID locates both. For uncommitted edits, point to the shared checkout because a separate worktree starts from a commit.
+
+For an independent review, including a cold re-check, omit prior findings and objections even when T3's default instructions ask for them. Give only the source pointers so the reviewer can judge for itself. A follow-up with the same reviewer keeps its context. Judge the result against the user's own words.
 
 ## Look it up
 
@@ -25,7 +27,7 @@ For version-sensitive details, read the relevant `https://t3.codes/docs/<page>.m
 | A large database | `background-service` | Inspect with `t3 doctor --dry-run`. Get approval for downtime before `--fix` or Settings → Maintenance → Reclaim, which interrupt running agents. Reclaiming space doesn't repair damaged data. |
 | T3 Code itself fails | `diagnostics` | **Triage an issue** in the command palette, or `t3 triage` if the app won't start. |
 | Subscription limits | `usage` | `t3 usage limits` reads cached values without spending quota. Check the timestamp and notices. |
-| Threads stopped by a usage limit | `thread-sidebar` | Choose whether threads resume after usage limits in Settings → Threads. For one thread, choose **Resume at reset** when a reset time is available. |
+| Threads stopped by a usage limit | `thread-sidebar` | Settings → Threads → **Resume after usage limits**. For one thread, choose **Resume at reset** when a reset time is available. |
 | Stages or approvals that must survive a restart | `workflows` | Workflows require Settings → Labs → Workflows on the host. To write one, follow the `t3-workflows` skill linked in the docs. A scheduled task runs a single prompt. |
 
 ## Moving a thread to another machine

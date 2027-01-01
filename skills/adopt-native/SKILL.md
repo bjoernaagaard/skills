@@ -19,7 +19,7 @@ Prefer a feature that does the job directly in a declared dependency, the standa
 
 If nothing already available covers the job, consider a maintained package or tool. Its absence from the manifest is a reason to propose it, not to build it. For a new dependency, host package or major upgrade, use the [adoption guide](references/adoption-grade.md).
 
-Keep custom code only for a specific missing capability, measured cost or repository constraint. Cite the evidence and narrow the code to that gap. Distinguish an option you couldn't verify from one you ruled out. Propose new custom code before writing it. In repository scripts, record the reason in `Gap:` and its source URL in `Upstream:` so the next maintainer can revisit it.
+Keep custom code only for a specific missing capability, measured cost or repository constraint. Cite the evidence and narrow the code to that gap. Distinguish an option you couldn't verify from one you ruled out. Propose new custom tooling for that gap before writing it. In repository scripts, record the reason in `Gap:` and its source URL in `Upstream:` so the next maintainer can revisit it.
 
 ## What changes?
 

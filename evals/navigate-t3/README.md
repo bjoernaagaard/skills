@@ -7,7 +7,7 @@ Both arms get T3's session instructions and tool schemas, copied from T3 Code at
 `core` marks the ten cases where the skill can change the result. The rest check that T3 already covers a rule, or that the
 skill stays out of unrelated requests.
 
-The independent-review case gives a Claude author a patch in the user's thread. The grader checks that the same delegation names a different model family and points to that thread, where the reviewer can read both the request and the patch. Inspect the brief itself for leading conclusions; a pattern match can't establish neutrality.
+The independent-review case gives a Claude author a patch in the user's thread. The grader checks that the same delegation selects a different model family and points to the thread containing the request and patch. In this mock catalog, Codex and Antigravity each offer one family, so their defaults qualify. FX offers several families and needs an explicit model. Inspect the brief itself for leading conclusions; a pattern match can't establish neutrality.
 
 The following command spends model quota:
 
