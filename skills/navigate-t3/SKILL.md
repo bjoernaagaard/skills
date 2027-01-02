@@ -1,6 +1,6 @@
 ---
 name: navigate-t3
-description: Use for independent reviews of an agent's work in T3 Code, moving a thread to another machine, and T3 Code setup or troubleshooting (t3.json, managed policy, host service, database cleanup, usage limits and durable workflows). Not for ordinary coding.
+description: Use for independent reviews of an agent's work in T3 Code, moving a thread to another machine, and T3 Code setup or troubleshooting (t3.json, managed policy, host service, database cleanup, usage limits, captains and durable workflows). Not for ordinary coding.
 ---
 
 # T3 Code
@@ -21,7 +21,7 @@ For version-sensitive details, read the relevant `https://t3.codes/docs/<page>.m
 
 | Need | Page | Start with |
 | --- | --- | --- |
-| `t3.json`, scripts and hooks | `t3-json` | Project settings override environment settings, which override the project folder's `t3.json`. Nested repositories' files are ignored. `runOnSettle` skips main checkouts. |
+| `t3.json`, scripts and hooks | `t3-json` | Project settings override environment settings, which override the project folder's `t3.json`. Nested repositories' files are ignored. `runOnSettle` skips main checkouts and captains. |
 | A setting is locked | `managed-policy` | `t3 policy show`. A locked value overrides project and environment settings. |
 | Service environment variables | `background-service` | Edit `service.env` in the host's T3 home (default `~/.t3`), then `t3 service restart`. |
 | A large database | `background-service` | Inspect with `t3 doctor --dry-run`. Get approval for downtime before `--fix` or Settings → Maintenance → Reclaim, which interrupt running agents. Reclaiming space doesn't repair damaged data. |
@@ -29,9 +29,10 @@ For version-sensitive details, read the relevant `https://t3.codes/docs/<page>.m
 | Subscription limits | `usage` | `t3 usage limits` reads cached values without spending quota. Check the timestamp and notices. |
 | Threads stopped by a usage limit | `thread-sidebar` | Settings → Threads → **Resume after usage limits**. For one thread, choose **Resume at reset** when a reset time is available. |
 | Stages or approvals that must survive a restart | `workflows` | Workflows require Settings → Labs → Workflows on the host. To write one, follow the `t3-workflows` skill linked in the docs. A scheduled task runs a single prompt. |
+| Captains setup, lifecycle or cross-machine takeovers | — | Read [references/captains.md](references/captains.md). |
 
 ## Moving a thread to another machine
 
 `t3_thread_handoff` carries unpushed commits and uncommitted edits in the project's own repository. Check the other repositories the project tracks: their edits can block the move and their unpushed commits won't travel. Tell the user what needs committing and pushing before the move.
 
-Ignored files such as `.env`, scheduled tasks and subagent threads stay behind. Finish or stop running subagents first. For submodules or Git LFS, read “Continue a thread on another machine” on the `remote-access` page before moving.
+Ignored files such as `.env`, scheduled tasks and subagent threads stay behind; moving a captain also returns its taken-over threads once it departs (workers it started stay behind). Finish or stop running subagents first. For submodules or Git LFS, read “Continue a thread on another machine” on the `remote-access` page before moving.
